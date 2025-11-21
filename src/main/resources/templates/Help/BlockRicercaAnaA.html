@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment BlockRicercaAnaA indexBlockRicAna}
+
+<div id="tabs_ripetizione-1_{indexBlockRicAna}">
+    <p>
+        La ricerca per dati anagrafici, codice prelievo o codice CUI è effettuabile in queste tre modalità
+        separate e distinte, selezionabili una alla volta per ogni ricerca da effettuare; a fronte di ogni operazione il sistema restituisce i seguenti dati:<br>
+        TIPOLOGIA (proroga o prelievo o consanguineo), NOME, COGNOME, CODICE AFIS, DATA CONVALIDA (proroga o prelievo o consanguineo), UFFICIO DEL PRELIEVO/PROROGA,
+        MOTIVO DELLA CONVALIDA.<br>
+    </p>
+
+    <ul>
+        <li>
+            <b>A)</b> Ricerca per dati anagrafici: Viene effettuata inserendo i seguenti dati: <b>Nome, Cognome, Data di
+            nascita, Data del prelievo</b>.<br>
+            La ricerca restituisce uno o più risultati (in caso di omonimia, stessa data di nascita e stessa data
+            del prelievo), sarà poi l'operatore a decidere quali siano
+            i dati su cui intervenire sulla base dei dati aggiuntivi in proprio possesso e del tipo di richiesta.
+            La ricerca è puntuale sulle date inserite (prende in considerazione soltanto la data esatta inserita
+            per entrambi i campi data).
+        </li>
+        <li>
+            <b>B)</b> Ricerca per codice AFIS: Viene effettuata inserendo il <b>codice AFIS</b> di un soggetto. La
+            ricerca restituisce un risultato specifico,
+            indipendentemente dall'essere prelievo o proroga.
+        </li>
+        <li>
+            <b>C)</b> Ricerca per codice CUI: Viene effettuata inserendo il <b>codice CUI</b> di un soggetto. In questo
+            caso si ottiene solitamente uno storico dei dati
+            del soggetto, riguardante il prelievo e le eventuali proroghe, ordinato per cronologia.
+        </li>
+    </ul>
+
+    <hr>
+
+    <ol>
+        <li>
+            {azione.raw} Previa selezione del tipo di ricerca premendo uno dei tre pulsanti, inserire un nome, cognome, data di nascita, data del prelievo 
+            (tutti obbligatori) negli appositi campi.
+        </li>
+        <li>OPPURE inserire un codice AFIS.</li>
+        <li>OPPURE inserire un codice CUI.</li>
+        <li>e convalidare l'operazione premendo il pulsante di ricerca presente in ciascuna modalità di ricerca.</li>
+        <li>{iconaHelp.raw} A questo punto la richiesta non è stata ancora creata definitivamente né inviata all' {AppMon.raw}.</li>
+    </ol>
+</div>
+
+{/fragment}
+
+</html>

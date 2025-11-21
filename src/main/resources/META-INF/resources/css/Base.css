@@ -1,0 +1,343 @@
+@font-face {
+  font-family: Roboto;  
+  src: url(fonts/Roboto/Roboto-Regular.ttf);  
+ }
+
+@font-face {
+  font-family: 'Titillium Web';  
+  src: url(fonts/Titillium_Web/TitilliumWeb-Regular.ttf);  
+ }
+
+@font-face {
+  font-family: 'Michroma';  
+  src: url(fonts/Michroma/Michroma-Regular.ttf);  
+ }
+   /*********************************/
+  /* Foglio di stile DNA RICHIESTE */
+ /*  Elementi base HTML           */
+/*********************************/
+
+* {
+	margin: 0px; 
+	padding: 0px; 
+	box-sizing: border-box;
+}
+
+html, body {
+	scrollbar-face-color: #1d84ce;
+	scrollbar-arrow-color: #1d84ce;
+	scrollbar-track-color: #dce6ef;
+	scrollbar-shadow-color: #1d84ce;
+	scrollbar-highlight-color: #1d84ce;
+	scrollbar-3dlight-color: #808080;
+	scrollbar-darkshadow-Color: #202020;
+	font-size: 100%;
+	overflow-x: hidden;
+}
+
+body {
+	background-color: #ffffff;
+	color: #666666;
+	font-size: 0.94em;
+	font-weight: normal;
+	font-style: normal;
+	font-family: Roboto, Geneva, Helvetica, Arial, sans-serif;
+	margin-bottom: 0px;
+	margin-left: 0px;
+	margin-right: 0px;
+	margin-top: 0px;
+	height: 100%;
+	width: 100%;
+}
+
+img[src$=".gif"], img[src$=".png"], img[src$=".jpg"] {
+	image-rendering: -webkit-optimize-contrast;
+	image-rendering: -moz-crisp-edges; /* Firefox */
+	image-rendering: -o-crisp-edges; /* Opera */
+	/* Webkit (non-standard naming) */
+	image-rendering: crisp-edges;
+	-ms-interpolation-mode: nearest-neighbor;
+	/* IE (non-standard property) */
+}
+
+  /**************/
+ /* Tipografia */
+/**************/
+h1, h2, h3, h4 {
+	display: block;
+	margin-left: 0.25em;
+	margin-right: 0.25em;
+	font-weight: bold;	
+	font-family: 'Titillium Web', sans-serif;
+}
+
+h1 {
+	font-size: 2.2em;
+	margin-top: 0.67em;
+	margin-bottom: 0.67em;
+}
+
+h2 {
+	font-size: 1.7em;
+	margin-top: 0.83em;
+	margin-bottom: 0.83em;
+}
+
+h3 {
+	font-size: 1.37em;
+	margin-top: .5em;
+	margin-bottom: .5em;
+}
+
+h4 {
+	font-size: 1.17em;
+	margin-top: .4em;
+	margin-bottom: .4em;
+}
+
+p {
+	text-align: left;
+	padding: 0.5em;
+	margin-top: 0pt;
+	margin-left: 1em;
+	font-size: 1em;	
+	/*color: #1d84ce;
+	font-weight: bold;*/
+}
+
+a:link, a:visited, a:hover, a:active {text-decoration: none;}
+
+a:link, a:visited, a.active {
+	color: #0c335a;
+	font-size: 1.1em;
+	font-weight: normal;
+	font-style: normal;
+	font-family: 'Roboto', sans-serif;
+	text-decoration: none;
+}
+
+a:hover {color: #092643;}
+
+
+
+  /****************************/
+ /* SEZIONE INPUTS & BUTTONS */
+/****************************/
+
+/* shared */
+
+input[type="text"], input[type="text"]:Hover, input[type="text"]:Active, 
+input[type="text"]:Focus, input[type="text"].codiceprelievo 
+{
+font-weight: bold;
+background-color: #F8F8FF;	
+font-size: 1.25em;	
+margin: 0.25em;
+padding: 0.25em;
+height: 2em;
+border: 1px inset #e6e6e6;
+border-radius: 0.25em;
+}
+
+input[type="text"]:Hover {
+border: 1px outset #1b9891;	
+background-color: #e9fbfa;
+}
+
+input[type="text"]:Focus {
+border: 1px solid #993333;
+background-color: #fcebf5;
+border-radius: 0.25em;
+}
+
+input[type=button], input[type=submit], input[type=reset],
+input[type=button]:disabled, button  {
+font-family: 'Titillium Web', sans-serif;
+color: #0066cc;
+font-weight: bold;
+background-color: #F0F8FF;
+border-left: 0px solid #cc9900;
+border-right: 1px solid #cc9900;
+border-top: 0px solid #cc9900;
+border-bottom: 1px solid #cc9900;		
+border-radius: 0.25em;
+font-size: 1.25em;	
+margin: 0.25em;
+box-shadow: 1px 1px 1px #cc9900;
+padding: 0.25em;
+}
+
+input[type=radio]:checked{color: red;}
+
+.ditino {cursor: pointer;}
+
+a {
+border-left: 0px solid #cc9900;
+border-right: 1px solid #cc9900;
+border-top: 0px solid #cc9900;
+border-bottom: 1px solid #cc9900;
+border-radius: 0.5em;
+box-shadow: 1px 1px 1px #cc9900;
+padding-left: 0.25em;
+padding-right: 0.25em;		
+}
+
+input[type=button], input[type=submit], input[type=reset] {	
+	text-decoration: none;
+	cursor: pointer;	
+	box-shadow: 1px 1px 1px #cc9900;
+}
+
+input[type=button]:hover, input[type=submit]:hover, input[type=reset]:hover,
+	.pulsante:hover, button:hover {
+	/*background-color: rgb(134,44,42);*/
+	color: rgb(134,44,42);
+}
+
+input[type=button]:disabled {
+	border: 1px dotted;
+	background-color: gainsboro;
+	color: darkgrey;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+input[type="text"].mostraDati {
+border: none;
+background-color: transparent;	
+}
+
+
+hr {color: #2C68A6;} 
+
+textarea {
+	font-weight: normal;
+	font-style: normal;															
+	border: 1px solid #1d84ce;
+	overflow: auto;
+	padding: 0.5em;
+}
+
+/* stile per le select di anagrafica */
+select {
+	font-family: Roboto, sans-serif;
+	display: block;
+	line-height: 1.2;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	margin: 0.5em 0em 0.5em 0;
+	border: 1px solid #cc9900;	
+	border-radius: .5em;
+	-moz-appearance: none;
+	-webkit-appearance: none;
+	appearance: none;
+	background-color: #F8F8F8;
+	background-image:
+		url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007CB2%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'),
+		linear-gradient(to bottom, #ffffff 0%, #e5e5e5 100%);
+	background-repeat: no-repeat, repeat;
+	background-position: right .7em top 50%, 0 0;
+	background-size: .65em auto, 100%;
+	font-size: 1.2em !important;
+	color: #1b5e20 !important;
+}
+
+select::-ms-expand {display: none;}
+
+select:hover {
+ outline: 2px solid green; 
+ color: orange;
+}
+
+select:focus {			  
+	border-color: orange;
+	color: #222;
+	outline: 3px solid orange;
+}
+
+select option {font-weight: normal;}
+
+  /******************/
+ /*Per il tab menu* /
+/******************/
+#Menu {margin-left: 1em;}
+
+li.tabs {list-style-type: none;}
+
+ul.tabs {
+	margin-top: 0.7em;
+	font-family: "Titillium Web",sans-serif !important;
+	text-transform: uppercase;
+	display: block;
+	list-style: none;
+	height: 2.95em;
+	letter-spacing: 1px;
+	font-size: 1.1em;	
+}
+
+ul.tabs li {
+	float: left;
+	background-color: #F0F8FF;
+	color: #208fdf;
+	font-size: 1.2em;
+	line-height: 1.5em;
+	border-top-right-radius: 1.8em;
+	margin-right: 0.25em;
+	padding: 0px 0.8em 0em 0.5em;
+}
+
+ul.tabs li a {
+	display: block;
+	color: #0066cc;
+	font-weight: bold;	
+}
+
+ul.tabs li.active a, ul.tabs li.active {
+	background-color: #993333;				 
+	color: #ffffff;
+	padding: 0px 0.5em 0em 0.25em;
+	webkit-box-shadow: none;
+	-moz-box-shadow: none;
+	box-shadow: none;
+	border: none;	
+}
+
+.richCancellazione
+{
+	color: #993333;
+	-webkit-user-select: none;
+	user-select: none;
+	}
+
+.richDecodifica
+{
+	color: white;
+	background-color: white;
+	-webkit-user-select: none;
+	user-select: none;
+	}
+
+.rosso {color: #993333;}
+
+.verde {color: darkcyan !important;}
+
+.giallo {color: goldenRod;}
+
+.blu {color: #369be2;}
+
+/* per la tabella di ricerca anagrafica */
+.etichette, .acceso {
+	font-size: 1.2em;
+	color: #2c68a6;
+	font-weight: bold;
+	clear: both;
+	padding-bottom: 0.5em;
+}
+
+.avviso_data {
+	z-index: 500;
+	color: #2c68a6;
+}
+
+.ricarica {text-transform: uppercase;}

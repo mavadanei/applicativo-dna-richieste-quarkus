@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment HelpCodifica}
+
+<div id="Help_Main_Codifica">
+
+    <div id="tabs_codifica">
+        <ul id="Codifica">
+            <li id="helpCodifica1">
+                <a href="#tabs_codifica-1">{InserimentoCodi1}</a>
+            </li>
+            <li id="helpCodifica2">
+                <a href="#tabs_codifica-2">{InserimentoCodi2}</a>
+            </li>
+            <li id="helpCodifica3">
+                <a href="#tabs_codifica-3">{InserimentoCodi3}</a>
+            </li>
+            <li id="helpCodifica4">
+                <a href="#tabs_codifica-4">{InserimentoCodi4}</a>
+            </li>
+        </ul>
+
+        <div id="tabs_codifica-1">
+            {#include Help/BlockRicercaAnaA$BlockRicercaAnaA indexBlockRicAna='B' /}
+        </div>
+
+        <div id="tabs_codifica-2">
+            {#include Help/BlockRicercaAnaB$BlockRicercaAnaB iBlockRicAnaB='B' /}
+        </div>
+
+        <div id="tabs_codifica-3">
+            <ol>
+                <li>
+                    È necessario, per finalizzare la {RichCodifica}, inserire l'ufficio al quale inviarla. La schermata mostra in una selezione a tendina uno o più uffici, dipendentemente dalla configurazione dell'ufficio dell'operatore; la selezione di un ufficio è obbligatoria per finalizzare l'invio della richiesta.
+                </li>
+                <li>
+                    Nella parte superiore dello schermo vengono mostrate, per agevolare l'utente nel processo, le informazioni selezionate nel passaggio precedente.
+                </li>
+                <li>
+                    È possibile annullare l'operazione e tornare alla schermata precedente, in questo caso, si visualizzano nuovamente i risultati della ricerca effettuata in precedenza, e si può selezionare un dato differente.
+                </li>
+                <li>
+                    A seguito della pressione del pulsante {InviaRichiestaCodifica}, la richiesta viene inserita a sistema e diventa visibile all'{AppMon.raw}.
+                </li>
+            </ol>
+        </div>
+
+        <div id="tabs_codifica-4">
+            {#include Help/BlockRisposta$BlockRisposta }
+                {#param iBlockRisp='C'}
+            {/include}
+        </div>
+
+    </div>
+</div>
+
+{/fragment}
+</html>

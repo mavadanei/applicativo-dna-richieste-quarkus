@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    {#include Modulo02$testata /}
+
+</head>
+
+<body>
+
+    {#include header$intestazione /}
+
+    {#include Help/Helper$helper /}
+
+    {#include Modulo01$Modulo01 /}
+
+    <script>
+        const richiesteTotaliDaVisualizzare = {numRichDaVisualizzare};
+        const richiesteTotaliDaVisualizzareAna = {numRichDaVisualizzareAna};
+        const record4page = {record4page};
+        const loggedUser_Username = "{loggedUser_Username}";
+        const loggedUser_Amministratore = {loggedUser_Amministratore};
+        const loggedUser_IdUfficio = "{loggedUser_IdUfficio}";
+        const loggedUser_UtenteNoRisp = {loggedUser_UtenteNoRisp};
+        
+        setReloadingNuovaListaRichieste(
+            loggedUser_Username,
+            loggedUser_Amministratore,
+            loggedUser_IdUfficio,
+            loggedUser_UtenteNoRisp,
+            record4page
+        );
+        
+        setReloadingNuovaListaRichiesteAna(
+            loggedUser_Username,
+            loggedUser_Amministratore,
+            loggedUser_IdUfficio,
+            loggedUser_UtenteNoRisp,
+            record4page
+        );
+        
+        setPaginaUno(richiesteTotaliDaVisualizzare, record4page);
+        setPaginaUnoAna(richiesteTotaliDaVisualizzareAna, record4page);
+    </script>
+
+    <div id="browser">
+        <img src="/img/browser.jpg" class="crossBrowser" title="browser" alt="browser"/>
+    </div>
+
+</body>
+
+</html>

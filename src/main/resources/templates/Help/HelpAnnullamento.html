@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment HelpAnnullamento}
+
+<div id="Help_Main_annullamento">
+
+  <div id="tabs_annullamento">
+    <ul id="Annullamento">
+      <li id="helpAnn1">
+        <a href="#tabs_annullamento-1">{InserimentoAnn1}</a>
+      </li>
+      <li id="helpAnn2">
+        <a href="#tabs_annullamento-2">{InserimentoAnn2}</a>
+      </li>
+      <li id="helpAnn3">
+        <a href="#tabs_annullamento-3">{InserimentoAnn3}</a>
+      </li>
+    </ul>
+
+    <div id="tabs_annullamento-1">
+      <ul>
+        <li>
+          {azione.raw} Inserire un codice prelievo valido nell'apposito campo e poi premere il pulsante {RichAnn} per procedere al passaggio successivo.
+        </li>
+        <li>
+          {iconaHelp.raw} A questo punto la {RichAnn} non è stata ancora creata definitivamente né inviata all'{AppMon.raw}.
+        </li>
+        <li>
+          {iconaHelp.raw} L'operazione è annullabile nel passaggio successivo, qualora fosse necessario (Es: inserimento di un codice prelievo presente a sistema ma non il desiderato).
+        </li>
+      </ul>
+    </div>
+
+    <div id="tabs_annullamento-2">
+      <ol>
+        <li>
+          {azione.raw} A seguito dell'inserimento del codice prelievo, l'interfaccia presenta una schermata dalla quale è necessario selezionare i due parametri necessari per il completamento della richiesta: l'ufficio di lavorazione al quale verrà inviata la richiesta, ed il motivo dell'annullamento.
+        </li>
+        <li>
+          Ufficio di lavorazione: è l'ufficio che prenderà in carico la richiesta di annullamento, dandone esito positivo o negativo: È possibile trovare nella tendina a scomparsa più di un ufficio associato, è compito dell'operatore decidere a quale ufficio inviare la {RichAnn}.
+        </li>
+        <li>
+          Successivamente selezionare dal menu a tendina il motivo dell'annullamento (obbligatorio).
+        </li>
+        <li>
+          {azione.raw} Premendo il pulsante {annullaRichiesta} si annulla il processo di {RichAnn} e si perdono i dati finora inseriti, l'operazione andrà eseguita nuovamente, la {RichAnn} non verrà creata né inviata.
+        </li>
+        <li>
+          {iconaHelp.raw} Viene creata una lettera di richiesta relativa all'operazione, da archiviare per atti di ufficio, e viene valorizzata la data dell'invio della richiesta.
+        </li>
+      </ol>
+    </div>
+
+    <div id="tabs_annullamento-3">
+      {#include Help/BlockRisposta$BlockRisposta }
+        {#param iBlockRisp='A'}
+      {/include}
+    </div>
+
+  </div>
+</div>
+
+{/fragment}
+</html>

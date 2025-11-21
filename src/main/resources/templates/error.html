@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script type="text/javascript" src="/javascript/jquery-3.4.1.min.js?v={appVersion}"></script>
+    <link rel="stylesheet" type="text/css" href="/javascript/jQueryUI/jquery-ui.min.css?v={appVersion}">
+    <script type="text/javascript" src="/javascript/jQueryUI/external/jquery/jquery.js?v={appVersion}"></script>
+    <script type="text/javascript" src="/javascript/jQueryUI/jquery-ui.min.js?v={appVersion}"></script>
+    <script type="text/javascript" src="/javascript/JqueryLib.js?v={appVersion}"></script>
+    <link rel="stylesheet" href="/css/fontawesome-4.7.0/css/font-awesome.min.css?v={appVersion}"/>
+    <link rel="stylesheet" type="text/css" href="/css/Base.css?v={appVersion}"/>
+    <link rel="stylesheet" type="text/css" href="/css/Style.css?v={appVersion}"/>
+    <link rel="stylesheet" type="text/css" href="/css/Tables.css?v={appVersion}"/>
+    <script type="text/javascript" src="/javascript/utils.js?v={appVersion}"></script>
+    <title>{appName} | {errorMessage ? errorMessage : 'Errore Inaspettato'}</title>
+</head>
+<body>
+
+{#include header$intestazione /}
+
+<div id="errore">
+    <div id="headerErrore">
+        <h1>Errore!</h1>
+    </div>
+
+    <div id="definizioneErrore">
+        <h2>{errorMessage ? errorMessage : 'Errore Inaspettato'}</h2>
+    </div>
+
+    <div id="soluzioni">
+        <h4>Soluzioni:</h4>
+        <span title="Soluzioni possibili">{supporto ? supporto : 'Contattare Assistenza Tecnica AFIS'}</span>
+    </div>
+
+    <hr>
+    <h4></h4>
+
+    <div id="debugging">
+
+        <div id="deb1">
+            <h4>Parametri Utente sm:</h4>
+            <span>Username: {uid ? uid : 'N/D'}</span><br>
+            <span>Cognome (sm): {sm_cognome ? sm_cognome : 'N/D'}</span><br>
+            <span>Nome (sm): {sm_nome ? sm_nome : 'N/D'}</span><br>
+            <span>Ufficio (sm): {sm_idufficio ? sm_idufficio : 'N/D'}</span><br>
+        </div>
+
+        <div id="deb2">
+            <h4>Parametri Utente:</h4>
+            <span>Username: {loggedUser ? loggedUser.username : 'N/D'}</span><br>
+            <span>Cognome: {loggedUser ? loggedUser.cognome : 'N/D'}</span><br>
+            <span>Nome: {loggedUser ? loggedUser.nome : 'N/D'}</span><br>
+            <span>Codice Ufficio: {loggedUser ? loggedUser.idUfficio : 'N/D'}</span><br>
+        </div>
+
+        <div id="deb3">
+            <h4>Parametri Utente sessione:</h4>
+            <span>Id: {sessionId}</span><br>
+            <span>Username: {loggedUser ? loggedUser.username : 'N/D'}</span><br>
+            <span>Id Ufficio: {loggedUser ? loggedUser.idUfficio : 'N/D'}</span> |
+            <span>Admin: {loggedUser ? loggedUser.amministratore : 'N/D'}</span><br>
+            <span>Utentenorisp: {loggedUser ? loggedUser.utentenorisp : 'N/D'}</span> |
+            <span>Decodifica: {loggedUser ? loggedUser.utentedecodifica : 'N/D'}</span>
+        </div>
+
+    </div>
+
+    <span id="footerErrore">
+        {#if test == '1'}
+            <a href="{urlTestReverseProxyPage}" title="Vai alla pagina di login di {appName}">
+                Vai alla pagina di login di {appName}
+            </a>
+        {#else if test == '0'}
+            <a href="{urlReverseProxyPage}" title="Vai alla pagina di login di {appName}">
+                Vai alla pagina di login di {appName}
+            </a>
+        {/if}
+    </span>
+
+</div>
+
+</body>
+</html>

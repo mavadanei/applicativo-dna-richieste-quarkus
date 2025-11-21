@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment nuovaListaAnagrafica}
+
+<div id="confermaEliminazioneAna">
+    <h2><i class="fa fa-eraser fa-2x" aria-hidden="true"></i> Confermi di voler eliminare dalla lista la richiesta
+        numero <span id="numeroAna"></span> ?</h2>
+    <h3>(L'eliminazione comporta soltanto la scomparsa della richiesta dalla lista dell'operatore, il dato rimane
+        registrato a sistema)</h3>
+    <div id="comandiEliminazioneAna">
+        <input type="button" id="b70" name="b70" value="Archivia la richiesta" title="Archivia la richiesta"
+               onclick="eliminaAna();"/>&emsp;
+        <input type="button" id="b71" name="b71" value="Annulla" title="Annulla"
+               onclick="preEliminaRichiestaAna(2);"/>
+    </div>
+</div>
+
+<div id="selezionaRicerca">
+    <span id="RAna">Ricerca per dati Anagrafici</span>
+    <span id="RAfis">Ricerca per codice AFIS</span>
+    <span id="RCui">Ricerca per codice CUI</span>
+    <span class="codPre">{Ricerca.raw} Selezionare il tipo di ricerca da svolgere:</span>
+    <span id="radios">
+        <input type="button" id="ricAna" name="r1Ana" value="Dati anagrafici"
+               title="seleziona questa voce per aprire la ricerca per dati anagrafici" onclick="HelpContestuale(5);">
+        <input type="button" id="ricAFIS" name="r2Ana" value="Codice AFIS"
+               title="seleziona questa voce per aprire la ricerca per codice Afis" onclick="HelpContestuale(5);">
+        <input type="button" id="ricCUI" name="r3Ana" value="Codice CUI"
+               title="seleziona questa voce per aprire la ricerca per codice CUI" onclick="HelpContestuale(5);">
+    </span>
+</div>
+
+<form action="/newRichAna" id="datiAnagrafica" method="post">
+    <input type="hidden" name="uidAna" id="uidAna" value="{nuovaListaAnagraficaForm.uid}"/>
+    <input type="hidden" name="codPrelAna" id="codPrelAna" value="{nuovaListaAnagraficaForm.codPrelAna}"/>
+    <input type="hidden" name="codBarra" id="codBarra" value="{nuovaListaAnagraficaForm.codBarra}"/>
+    <input type="hidden" name="dataSegnalamento" id="dataSegnalamento" value="{nuovaListaAnagraficaForm.dataSegnalamento}"/>
+    <input type="hidden" name="UfficioSegnalamento" id="UfficioSegnalamento" value="{nuovaListaAnagraficaForm.ufficioSegnalamento}"/>
+    <input type="hidden" name="FlagTipoPrelievo" id="FlagTipoPrelievo" value="{nuovaListaAnagraficaForm.flagTipoPrelievo}"/>
+    <input type="hidden" name="UfficioLavorazioneAna" id="UfficioLavorazioneAna" value="{nuovaListaAnagraficaForm.ufficioLavorazioneAna}"/>
+    <input type="hidden" name="MotivoPrelievo" id="MotivoPrelievo" value="{nuovaListaAnagraficaForm.motivoPrelievo}"/>
+    <input type="hidden" name="UfficioPrelievo" id="UfficioPrelievo" value="{nuovaListaAnagraficaForm.ufficioPrelievo}"/>
+    <input type="hidden" name="motivoCancellazioneProroga" id="motivoCancellazioneProroga"
+           value="{nuovaListaAnagraficaForm.motivoCancellazioneProroga}"/>
+    <input type="hidden" name="noteCancellazioneAna" id="noteCancellazioneAna"
+           value="{nuovaListaAnagraficaForm.noteCancellazione}"/>
+    <input type="hidden" name="motivoRipetizionePrelievo" id="motivoRipetizionePrelievo"
+           value="{nuovaListaAnagraficaForm.motivoRipetizionePrelievo}"/>
+    <input type="hidden" name="codUfficioAG" id="codUfficioAG" value="{nuovaListaAnagraficaForm.codUfficioAG}"/>
+    <input type="hidden" name="motivoAnnullamentoPrelievo" id="motivoAnnullamentoPrelievo"
+           value="{nuovaListaAnagraficaForm.motivoAnnullamentoPrelievo}"/>
+
+    <input type="hidden" name="{tokenKey}" value="{tokenValue}"/>
+
+    <div id="ricercaAna">
+        <table id="tabRicAna">
+            <tr id="Anagrafica0">
+                <th id="thr1">Nome: (*)</th>
+                <th id="thr2">Cognome: (*)</th>
+                <th id="thr3">Data di nascita: (*)</th>
+                <th id="thr4">Data prelievo: (*)</th>
+                <th id="thr5">(*) Campi Obbligatori</th>
+            </tr>
+            <tr id="Anagrafica1">
+                <td id="tdr1">
+                    <input type="text" name="nomeAna" id="nomeAna" title="nomeAna" maxlength="50" size="20"
+                           value="{nuovaListaAnagraficaForm.nomeAna}"/>&nbsp;&nbsp;
+                </td>
+                <td id="tdr2">
+                    <input type="text" name="cognomeAna" id="cognomeAna" title="cognomeAna" maxlength="50" size="20"
+                           value="{nuovaListaAnagraficaForm.cognomeAna}"/>&nbsp;&nbsp;
+                </td>
+                <td id="tdr3">
+                    <input type="text" name="datanascita" id="datanascita" title="data nascita" maxlength="10"
+                           size="12" value="{nuovaListaAnagraficaForm.datanascita}"/>gg/mm/aaaa
+                </td>
+                <td id="tdr4">
+                    <input type="text" name="dataprelievo" id="dataprelievo" title="data prelievo" maxlength="10"
+                           size="12" value="{nuovaListaAnagraficaForm.dataprelievo}"/>gg/mm/aaaa
+                </td>
+                <td id="tdr5">
+                    <input type="button" id="cerca1Ana" name="cerca1Ana" value="Ricerca"
+                           title="RicercaAnagrafica2" onclick="goAna(3); HelpContestuale(6);"/>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="RicCodAFIS">
+        <table>
+            <tr>
+                <td id="AfisAna1" colspan="3"></td>
+                <th id="AfisAna2" colspan="3">
+                    <input type="text" name="AFISana" id="AFISana" title="AFISana" maxlength="7" size="7"
+                           value="{nuovaListaAnagraficaForm.AFISana}"/> Codice AFIS
+                </th>
+                <td id="AfisAna3" colspan="2">
+                    <input type="button" id="cercaAFIS" name="cercaAFIS" title="RicercaAFIS"
+                           value="Ricerca" onclick="goAna(2); HelpContestuale(6);"/>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="RicCodCUI">
+        <table>
+            <tr>
+                <td id="CuiAna1" colspan="3"></td>
+                <th id="CuiAna2" colspan="3">
+                    <input type="text" name="CUIana" id="CUIana" title="CUIAna" maxlength="7" size="7"
+                           value="{nuovaListaAnagraficaForm.CUIana}"/> Codice CUI
+                </th>
+                <td id="CuiAna3" colspan="2">
+                    <input type="button" id="cercaCUI" name="cercaCUI" title="RicercaCUI"
+                           value="Ricerca" onclick="goAna(1); HelpContestuale(6);"/>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <table id="idTabellaIntestazioneAna">
+        <thead>
+        <tr>
+            <th class="thaRichieste" colspan="6">RICHIESTA</th>
+            <th class="thaDati" colspan="5">DATI Prelievo / Proroga</th>
+            <th class="thaLettere" colspan="2">LETTERE</th>
+        </tr>
+
+        <tr>
+            <th id="tha1" title="Selezionare la richiesta da archiviare" class="richiesta">&#x21D3;</th>
+            <th id="tha2" title="Numero progressivo della richiesta inserita" class="richiesta">Numero</th>
+            <th id="tha3" title="Nome dell'operatore che ha inserito la richiesta" class="richiesta">Operatore</th>
+            <th id="tha4" title="Data dell'invio della richiesta" class="richiesta">Data<br>invio</th>
+            <th id="tha5" title="Tipologia della richiesta" class="richiesta">Tipo</th>
+            <th id="tha6" title="Stato della richiesta" class="richiesta">Stato</th>
+            <th id="tha7" class="dati">Nome</th>
+            <th id="tha8" class="dati">Cognome</th>
+            <th id="tha9" class="dati">Data<br>nascita</th>
+            <th id="tha10" class="dati">Data convalida</th>
+            <th id="tha11" class="dati">Ufficio convalida</th>
+            <th id="tha12" class="lettere">Richiesta</th>
+            <th id="tha13" class="lettere">Risposta</th>
+        </tr>
+        </thead>
+        <tbody id="tabAna">
+
+        {#if list4PagingAna != null && !list4PagingAna.isEmpty()}
+            {#for richAna in list4PagingAna}
+            {#set iterIndex = list4PagingAna.indexOf(richAna)}
+            <tr id="traTab_{iterIndex}">
+                <td id="tda1_{iterIndex}">
+                    <input class="lista" type="radio" title="Seleziona" name="sel"
+                           onclick="javascript:selRich_Ana('{iterIndex}', '{richAna.codRich}');"/>
+                    <input type="hidden" id="idAna_{iterIndex}" name="idRich" value="{richAna.codRich}"/>
+                    <input type="hidden" id="idStatoCard_{iterIndex}" name="stato_Card" value="{richAna.statoCard}"/>
+                </td>
+                <td id="tda2_{iterIndex}">{richAna.codRich}</td>
+                <td id="tda3_{iterIndex}">{richAna.operatore}</td>
+                <td id="tda4_{iterIndex}">{richAna.dataRich.substring(0,10)}</td>
+                <td id="tda5_{iterIndex}">
+                    {#switch richAna.tipo}
+                        {#case 'A'}Codifica{/case}
+                        {#case 'M'}Modifica motivo prelievo{/case}
+                        {#case 'P'}Modifica motivo proroga{/case}
+                        {#case 'E'}Cancellazione proroga{/case}
+                        {#case 'I'}Ripetizione prelievo{/case}
+                        {#case 'J'}Annullamento prelievo{/case}
+                    {/switch}
+                </td>
+                <td id="tda6_{iterIndex}">
+                    {#switch richAna.statoCard}
+                        {#case '0'}{richAttesaQuadratura.raw}{/case}
+                        {#case '1'}{richInoltrata.raw}{/case}
+                        {#case '2'}{richEvasa.raw}{/case}
+                        {#case '3'}{richNonEvasa.raw}{/case}
+                        {#case '4'}{richBloccata.raw}{/case}
+                        {#case '5'}{richInoltrata.raw}{/case}
+                    {/switch}
+                </td>
+                <td id="tda7_{iterIndex}">{richAna.nome}</td>
+                <td id="tda8_{iterIndex}">{richAna.cognome}</td>
+                <td id="tda9_{iterIndex}">{richAna.dataNascita}</td>
+                <td id="tda10_{iterIndex}">{richAna.dataPrelievo}</td>
+                <td id="tda11_{iterIndex}">{richAna.ufficioSegnalamento}</td>
+                <td id="tda12_{iterIndex}" {#if richAna.pdfRich == '1'} onclick="javascript:viewLettera(true, 'richAna','{richAna.codRich}');" class="ditino"{/if}>
+                    <input type="hidden" id="idPdfRichAna_{iterIndex}" name="idPdfRichAna" value="{richAna.pdfRich}"/>
+                    <span>{pdfLettere.raw}</span>
+                </td>
+                <td id="tda13_{iterIndex}" {#if richAna.pdfResp == '1'} onclick="javascript:viewLettera(true, 'risp','{richAna.codRich}');" class="ditino"{/if}>
+                    <input type="hidden" id="idPdfRispAna_{iterIndex}" name="idPdfRispAna" value="{richAna.pdfResp}"/>
+                    <span>{pdfLettere.raw}</span>
+                </td>
+            </tr>
+            {/for}
+        {/if}
+
+        </tbody>
+    </table>
+
+    {#include listaRichfooterAna$listaRichfooterAna /}
+
+</form>
+
+<form action="/servlet/viewPDFLettera" id="viewPDFLettera" method="post">
+    <input type="hidden" name="flagAnn" id="flagAnn" />
+    <input type="hidden" name="idR" id="idR" />
+    <input type="hidden" name="tipo" id="tipo" />
+</form>
+
+<script>
+    apriEsitoRicercaAna('{#if esito != null}{esito}{/if}', '{#if count != null}{count}{/if}');
+    var messaggio = '{#if msgAna != null}{msgAna}{/if}';
+    if (messaggio != null && messaggio != "") {
+        $("#ErrorBar").show();
+        $('#ErrorText').append(messaggio);
+        $("#ErrorBar").delay(20000).fadeOut(500);
+        var messaggio = "";
+    }
+</script>
+
+{/fragment}
+</html>

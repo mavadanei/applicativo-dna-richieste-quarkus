@@ -1,0 +1,376 @@
+@charset "UTF-8";
+
+table {width: 100%;}
+
+table, td {
+  border-collapse: collapse;
+  border: 1px solid #e6e6e6;
+}
+
+
+thead {
+  	/*display: table; /* to take the same width as tr */
+ 	width: calc(100% - 17px); /* - 17px because of the scrollbar width */
+	background-color: #2c68a6;
+}
+
+
+tbody {
+ /* display: block; /* to enable vertical scrolling */
+  max-height: 65vh; /* e.g. */
+  /*overflow-y: auto; /* keeps the scrollbar even if it doesn't need it; display purpose */
+  word-break: break-all;
+  width: calc(100% - 17px);
+}
+
+/*tbody #tabAna{width: calc(100% - 17px);}*/
+
+
+th, td {
+  /*width: 33.33%; /* to enable "word-break: break-all" */
+  padding: 0.25em;
+  word-break: normal !important;
+  overflow: hidden;	 /* 4. */
+  line-height: 1.1em;
+  font-size: 1.1em;
+  height: 1.5em;
+}
+
+th  {
+font-family: 'Roboto', sans-serif;
+font-weight: bold;
+padding: 0.25em;
+min-height: 1.5em;
+font-size: 1.5em;
+color: #208fdf;
+overflow: hidden;
+border-left: 1px solid #ffffff;	
+border-top: 1px solid #ffffff;
+border-right: 1px solid #ffffff;	
+}
+
+tr {/*display: table; /* display purpose; th's border */
+  	width: 100%;
+  	box-sizing: border-box; /* because of the border (Chrome needs this line, but not FF) */
+}
+
+
+td {text-align: center;
+	/*height: 1.5em;
+	line-height: 1.1em;
+	font-size: 1.1em;*/
+}
+
+tr:nth-child(even) { background-color: #e9fbfa; }
+tr:nth-child(odd) { background-color: #F8F8FF; }
+
+table#idTabellaIntestazione tr:hover, table#idTabellaIntestazioneAna tr:hover, table#tab tr:hover
+	{background-color: #fcebf5 !important;}
+
+/* tabella richieste */
+th.richiesta, th.dati, th.lettere {
+	font-family: 'Titillium Web', sans-serif;
+	color: white;
+	/*border-bottom-right-radius: 0.9em;*/
+	/*border-bottom-left-radius:  0.9em;*/
+	font-size: 1.3em;
+	line-height: 1em;
+	margin-bottom: 1em; 
+}
+
+th.richiesta, #thRichiesta, #tha15, 
+.thaRichieste, 
+#th1, #th2, #th3, #th4, #th5, #th6, 
+#tha1, #tha2, #tha3, #tha4, #tha5, #tha6
+{
+background-color: #20B2AA;
+color: #e9fbfa; 
+}
+
+th.dati, #thDati, #tha16, .thaDati, #th7,
+#tha7, #tha8, #tha9, #tha10, #tha11
+{
+background-color: #26d9d0;
+color: #1b9891;	
+}
+
+th.lettere, #thLettere, #tha17, .thaLettere, #th8, #th9, #th10, #tha12, #tha13 {
+background-color: #7de8e3;
+color: #1b9891;		
+}
+
+#idTabellaIntestazione {
+/*min-height: 59vh;*/
+z-index: 50;
+}
+
+#idTabellaIntestazioneAna {
+z-index: 50;	
+}
+
+#thRichiesta {width: 61.5%;} 
+#thDati 	 {width: 14.5%;} 
+#thLettere 	 {width: 22%;}
+
+#th1, td[id^=td1_] 	{width: 4%;}
+/*progressivo */
+#th2, td[id^=td2_] 	{width: 9%;}
+td[id^=td2_] 		{text-align: center;}
+/* operatore */
+#th3, td[id^=td3_] 	{width: 13%;} 
+/* Codice prlievo */
+#th4, td[id^=td4_]  {width: 12%;} 
+td[id^=td7_] {font-family: monospace !important;
+font-weight: bold;
+font-size: 1.4em;
+}   
+
+/* tipo */
+#th5, td[id^=td5_] {width: 13%;}
+/* data */
+#th6, td[id^=td6_] {width: 8%;}
+/* stato */
+#th7, td[id^=td7_] {width: 14%;}
+
+/* cartellino */
+#th8, td[id^=td8_]  {width: 7%;}
+
+/* precedenti */
+#th9, td[id^=td9_] {width: 7%;}
+
+#th10, td[id^=td10_] {width: 7%;}
+/*************************************************************************
+/* anagrafica */
+/********************************************************************************/
+.thaRichieste {width: 36.1%;}
+.thaDati {width: 51.2%;}
+.thaLettere {width: 18%;}
+
+td[id^=tda1_], td[id^=tda2_], td[id^=tda3_], td[id^=tda4_], td[id^=tda5_], td[id^=tda6_], 
+td[id^=tda7_], td[id^=tda8_], td[id^=tda9_], td[id^=tda10_], td[id^=tda11_] {
+	font-size: small;
+	}
+
+#tha1, #tha2, #tha3, #tha4, #tha5, #tha6, #tha7, 
+#tha8, #tha9, #tha10, #tha11, #tha12, #tha13 {font-size: small;}
+	
+/*#tha1 {width: 1.08%;}*/
+td[id^=tda1_], #tha1 {width: 1%;}
+
+/* numero richiesta */
+#tha2,td[id^=tda2_] {width: 2%;}
+/* utente */
+
+#tha3,td[id^=tda3_]	{width: 3%;}
+/* date */
+
+#tha4,td[id^=tda4_]   {width: 4.5%;}
+
+#tha5,td[id^=tda5_]   {width: 5%;}
+
+#tha6,td[id^=tda6_]   {width: 1%;}
+/* tipo */
+
+#tha7,td[id^=tda7_]   {width: 6%;}
+/* nome */
+
+#tha8,td[id^=tda8_]	{width: 6%;}
+/* stato */ 
+
+#tha9,td[id^=tda9_]    {width: 4%;}
+
+#tha10,td[id^=tda10_]  {width: 3%;}
+
+#tha11,td[id^=tda11_]	{width: 9%;}
+
+
+#tha12, #tha13,td[id^=tda12_],td[id^=tda13_] {width: 2%;}
+
+
+#tabAna, [id^="traTab_"] {
+	/*border-collapse: collapse;*/
+	width: calc(100% - 9px);
+    /*display: table;*/
+	}
+
+/* tabella risultati */
+table[id^=risultati_], table[id^=risultati_] td {
+border: 1px solid green;
+border-collapse: collapse;
+padding: 0.25em;	
+}  
+
+table[id^=risultati_] td.vuoto, table[id^=risultati_] tr.vuoto {background-color: transparent;
+	border-left: none;
+}
+
+table[id^=risultati_] tr {background-color: #ffffff;}
+
+table[id^=risultati_] td.labels {
+background-color: #e6e6e6;	
+font-style: italic;	
+}
+
+#tableResults, #afterResults {width: 100%;}
+
+.tipologiaA, .tipologiaB {	
+	font-size: 1.4em;
+	font-weight: bold;
+	color: #ffffff;
+	text-align: center;
+	background-color: #208fdf;
+}
+
+/* ricerca anagrafica */
+
+#ricercaAnagrafica, #ricercaAnagrafica table, #ricercaAnagrafica table td, #ricercaAnagrafica table tr, #ricercaAnagrafica table th, 
+#RicCodAFIS, #RicCodAFIS table, #RicCodAFIS table td, #RicCodAFIS table tr, #RicCodAFIS table th, 
+#RicCodCUI, #RicCodCUI table, #RicCodCUI table td, #RicCodCUI table tr, #RicCodCUI table th  
+{overflow: hidden !important; background-color: white !important; border: none;}
+
+table#ricercaAnagrafica td.comandi {
+	border-top-left-radius: 2.5em;
+	text-align: right !important;
+}
+
+#thr1, #thr1Ana, #thr2, #thr2Ana, #thr3, #thr3Ana, #thr4, #thr4Ana, #thr5, #AfisAna2, #CuiAna2 {font-size: 1.2em;}
+
+/* ricerca anagrafica */
+ 
+#AfisAna1, #AfisAna2, #AfisAna3 {width: 33vw;}
+
+#CuiAna1, #CuiAna2, #CuiAna3 {width: 33vw;}
+
+input[type=button]:selected #ricAna {background-color: greensboro;}
+
+#afterResults, #afterResultsTable th, #afterResultsTable td, #afterResearch, #afterResearch1 {
+background-color: #ffffff !important;
+}
+	
+#tableResults td, #tableResults tr, #tableResults th, #afterResults, #afterResultsTable th, #afterResultsTable td
+{font-weight: bold;}
+
+/* dimensioni */
+#thr0, #AfisAna1, #CuiAna1 {text-align: left; font-size: 1.5em; padding-left: 0.5em;}
+#thr1, #thr1Ana, #tdr1, #thr2, #thr2Ana, #tdr2, #thr3, #thr3Ana, #tdr3, #thr4, #thr4Ana, #tdr4 {width: 20%; color: darkCyan;}
+#thr5, #tdr5 {width: 10%; font-size: 1em;}
+
+.indexResults2 { background-color: #ffffff !important; 
+border: none !important; 
+width: auto; font-weight: bold; 
+color: darkCyan; text-align: left;
+font-size: 1.4em;
+}
+.indexResults1 {color: #666666; }
+
+#indexResults4 { width: 10%;}
+#indexResults5 { width: 2%;}
+#indexResults6 { width: 10%;}
+
+#thindexResults4 {background-color: #ffffff !important; color: darkCyan;}
+
+#thr5, #thr6, #tdr5, #tdr6 {width: 37.5%;}
+/* ricerca anag varie */
+#thr1, #thr1Ana, #tdr1, #thr2, #thr2Ana, #tdr2, #thr3, #thr3Ana, #tdr3, #thr4, #thr4Ana, #tdr4, #tdr3, #tdr6 {background-color: white;}
+/* results */
+#th2r1, #th2r2, #th2r3, #th2r4, #th2r5, #th2r6, #th2r7 {color: darkcyan; text-transform: uppercase;}
+#nomeAna, #cognomeAna, #codBarra, #dataPrelievo, #ufficioPrelievo, #motivoPrelievo {color: #666666;}
+
+.th2r0 {width: 100%; color: darkcyan;}
+td#th2r1 {width: 6%;}
+td#tipologiaPrelievo {width: 6%; font-size: 1em;}
+
+td#th2r2 {width: 15%;}
+td#tdNomeAna {width: 15%; font-size: 1em;}
+
+td#th2r3 {width: 15%;}
+td#tdCognomeAna {width: 15%; font-size: 1em;}
+
+td#th2r4 {width: 7%;}
+td#codBarra {width: 7%; font-size: 1em;}
+
+td#th2r5 {width: 9%;}
+td#dataPrelievo {width: 9%; font-size: 1em;}
+
+td#th2r6 {width: 20%;}
+td#ufficioPrelievo {width: 20%; font-size: 1em;}
+
+td#th2r7 {width: 22%;}
+td#motivoPrelievo {width: 22%; font-size: 1em;}
+
+.whiteTable {background-color: white !important;}
+
+/* risultati */
+table#afterResearch  {width: 100%;}
+#tdar1 {width: 3%;}
+#tdar2 {width: 5%;}
+#tdar3 {width: 10%;}
+#tdar4 {width: 10%;}
+#tdar5 {width: 5%;}
+#tdar6 {width: 5%;}
+#tdar7 {width: 22%;}
+#tdar8 {width: 22%;}
+
+#Selettore {width: 3.4%;}
+#Tipologia  {width: 8%;}
+#Nome  {width: 11.6%;}
+#Cognome {width: 11.7%;}
+#CodBarra {width: 6%;}
+td[id^=DataPrel] {width: 5%;}
+td[id^=DescrUffprel] {width: 25.6%;}
+/*#DescMotivConv{width: 22%;}*/
+
+/* guida generica */
+table[id^=risultati_] td {width:20%;}
+
+table#tabRicAna {
+margin-left: 0.2em;	
+width: 98.5%;
+border-top: 	1px solid #1b9891;	 
+border-bottom: 	1px solid #1b9891;	 
+border-left: 	1px solid #1b9891;	 
+border-right: 	1px solid #1b9891;
+	}
+
+#ricercaAnagrafica, #RicCodAFIS, #RicCodCUI {
+border-top: 	1px solid #1b9891;	 
+border-bottom: 	1px solid #1b9891;	 
+border-left: 	1px solid #1b9891;	 
+border-right: 	1px solid #1b9891;
+margin-bottom:	0.5em;
+margin-left: 	0.25em;
+margin-right: 	0.25em;
+width: 98.5%;
+}
+
+#RicCodAFIS, #RicCodCUI {display: none;}
+
+tr#Anagrafica0 th, tr#Anagrafica1 th, #tdr5, #tdr4, #tdr3, #tdr2, #tdr1, #AfisAna2, #CuiAna2 {
+border: 1px solid white;
+background-color: white !important;
+color: #1b9891;
+}
+
+#RAna,#RAfis, #RCui {
+	display: none;
+	font-size: 1.8em;
+	padding: 0.55em;
+	color: white;
+	background-color: #1b9891;
+	text-transform: uppercase;
+	border-top-right-radius: 2em;
+	}
+	
+#tab, [id^=trTab_] {width: calc(100% - 9px); /*display: table;*/}
+
+td.vuoto{width: 20%;}
+
+.paginatorInput{
+	width:30px;
+	border: white !important;
+    background-color: white  !important;
+}
+
+#paginator, #paginatorAna{
+	text-align: right;
+}

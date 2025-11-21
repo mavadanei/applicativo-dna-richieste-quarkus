@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment listaRichfooter}
+
+    {#if list4Paging != null && (list4Paging.size > 0)}
+        <div id="paginator">
+            Richieste
+            <span class="paginatorInput" id="richiestaIniziale"></span>
+            -
+            <span class="paginatorInput" id="richiestaFinale">
+            {list4Paging.size}
+            </span>
+            di
+            {#if list4Paging != null}
+                <span id="idTotaleRecord" class="paginatorInput"></span>
+            {/if}
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            pag.
+            <span class="paginatorInput" id="idCurrPage"></span>
+
+            <input type="button" id="prec" name="prec" value="PREC." onclick="giraPagina(-1);"/>
+            <input type="button" id="succ" name="succ" value="SUCC." onclick="giraPagina(1);"/>
+        </div>
+    {/if}
+
+    <div id="divFooter">
+
+        {#include legenda$legenda /}
+
+        <input type="button" id="b2" title="{eliminaAlt}" name="b2" value="{elimina}"
+               onclick="preEliminaRichiestaDeco(1)"/>
+        <input type="button" id="b3" title="{aggiornaAlt}" name="b3" value="{aggiorna}"
+               onclick="validazionePrelievo('rich');"/>
+    </div>
+
+    <!-- riepilogo decodifica -->
+    <div id="riepilogoDatiDecod">
+        <ul class="riepilogo">
+            <li>CODICE PRELIEVO inserito:
+                <span class="CodiceInserito resumeData"></span>
+            </li>
+            <li>UFFICIO selezionato per l'invio: <span class="show_selected resumeData"></span></li>
+        </ul>
+    </div>
+
+    <!-- riepilogo cancellazione -->
+    <div id="riepilogoDatiCanc">
+        <ul class="riepilogo">
+            <li>CODICE PRELIEVO inserito:
+                <span class="CodiceInserito resumeData"></span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- riepilogo cancellazione 2 -->
+    <div id="riepilogoDatiCanc2">
+        <ul class="riepilogo">
+            <li>UFFICIO selezionato per l'invio:
+                <span class="show_selected resumeData"></span>
+            </li>
+            <li>MODELLO della cancellazione selezionato:
+                <span class="modelloCance resumeData"></span>
+            </li>
+            <li>MOTIVO della cancellazione selezionato:
+                <span class="motivoCance resumeData"></span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- riepilogo annullamento -->
+    <div id="riepilogoDatiAnn">
+        <ul class="riepilogo">
+            <li>CODICE PRELIEVO inserito:
+                <span class="CodiceInserito resumeData"></span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- riepilogo annullamento 2 -->
+    <div id="riepilogoDatiAnn2">
+        <ul class="riepilogo">
+            <li>UFFICIO selezionato per l'invio:
+                <span class="show_selected resumeData"></span>
+            </li>
+            <li>MOTIVO dell'annullamento selezionato:
+                <span class="motivoAnn resumeData"></span>
+            </li>
+        </ul>
+    </div>
+
+    <div id="richiestaDecodifica">
+        <h2 class="titolo">{decodifica}</h2>
+        <hr>
+        <div class="pomelloDX">
+            <h3>&#x21D3; Selezionare un ufficio per la {decodifica}</h3>
+        </div>
+        <div class="pomelloDX">
+            <h4>Nella lista si trova sempre un ufficio, selezionare il corretto se pi&ugrave; di uno &egrave; presente
+                nella lista</h4>
+        </div>
+        <select id="idSelectUfficioConsultazione" title="idSelectUfficioConsultazione" class="select-css selettore"
+                onChange="setDescrizione('idSelectUfficioConsultazione')"></select>
+
+        <div class="pomelloSX">
+            <input type="button" id="b9" name="b9" title="{decodificaInvio}" value="{decodificaInvio}"
+                   onclick="confermaInvioUfficio();"/>
+        </div>
+
+        <div class="pomelloDX">
+            <input type="button" id="b10" name="b10" value="{annullaRichiesta}"
+                   onclick="NascondiListaRichieste(2,'richiestaDecodifica');"/>
+        </div>
+    </div>
+
+    <!-- controllo codice duplicato -->
+    <div id="controlloCodPrelDupl">
+        <table>
+            <tr><td colspan="2">&nbsp;</td></tr>
+            <tr><th colspan="2" class="evidente">ATTENZIONE! Per il prelievo indicato risulta ancora una richiesta aperta di questo tipo in attesa di lavorazione.</th></tr>
+            <tr><th colspan="2" class="evidente">Pertanto non è possibile procedere all'invio della richiesta.</th></tr>
+            <tr>
+                <td width="50%">
+                    <input type="button" id="b8Ana1" name="b8Ana1" value=" Ok "
+                           onclick="chiudiFinestraModale('controlloCodPrelDupl');"/>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- controllo codice generale -->
+    <div id="controlloCodPrelGen">
+        <table>
+            <tr><td colspan="2">&nbsp;</td></tr>
+            <tr><th colspan="2" class="evidente">ATTENZIONE! Per il prelievo indicato risultano altre richieste aperte ancora in lavorazione.</th></tr>
+            <tr><th colspan="2" class="evidente">Procedere ugualmente all'invio della presente richiesta?</th></tr>
+            <tr>
+                <td width="50%"><input type="button" id="b8Ana2" name="b8Ana2" value="Sì" onclick="inviaRichiesta();"/></td>
+                <td width="50%"><input type="button" id="b8Ana3" name="b8Ana3" value="No" onclick="chiudiFinestraModale('controlloCodPrelGen');"/></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- cancellazione del prelievo -->
+    <div id="idMascheraCancellazione">
+        <h2 class="titolo">{cancellazione}</h2>
+
+        <div id="WarningCancellazione">
+            <i class="fa fa-exclamation-triangle fa-2x" aria-hidden="true"></i>
+            <span>{WarnCanc.raw}</span>
+        </div>
+
+        <div id="scatolaCancellazione">
+            <table>
+                <tr>
+                    <td width="60%">
+                        <h3>&#x21D3; Selezionare un ufficio per la cancellazione del codice prelievo</h3>
+                    </td>
+                    <td>
+                        Nella lista si trova sempre il minimo di un ufficio, se presenti pi&ugrave; di uno, selezionare
+                        il corretto.
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <select name="Ufficio" title="Ufficio" id="idSelectUfficioCancellazione"
+                                onChange="setDescrizione('idSelectUfficioCancellazione')"></select>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="60%">
+                        <h3>&#x21D3; Selezionare dalla lista sottostante il Modello del Motivo della Cancellazione
+                            desiderato</h3>
+                    </td>
+                    <td>
+                        La selezione del corretto modello &Egrave; OBBLIGATORIA per l'invio della richiesta, nel campo
+                        motivo si pu&ugrave; leggere la motivazione associata al comma
+                        di legge relativo.
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <select name="ModelloMotivoCancellazione" title="ModelloMotivoCancellazione"
+                                onChange="setReloadModelloMotivoCancellazione()"
+                                id="idModelloMotivoCancellazione"></select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h3>Motivo della cancellazione &#x21D2;</h3>
+                    </td>
+                    <td>
+                        <textarea id="idMotivoDiCancellazione" title="Motivo Cancellazione" readonly="readonly"
+                                  name="motivoDiCancellazione" onkeyup="hndChar(this);" disabled="disabled"></textarea>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="mostrameloCanc">
+            <input type="button" id="b7" name="b7" title="{cancellazioneInvio}" value="{cancellazioneInvio}"
+                   onclick="seiSicuroCanc('si');"/>&emsp;
+            <input type="button" id="b8" name="b8" title="{annullaRichiestaAlt}" value="{annullaRichiesta}"
+                   onclick="NascondiListaRichieste(2,'idMascheraCancellazione');"/>
+        </div>
+
+        <div id="confermaCancellazione">
+            <h2>ATTENZIONE! confermi di voler inviare la richiesta di cancellazione?</h2>
+            <input type="button" id="callConfirmCanc" onclick="checkExistRichDuplicati();" value="{invio}"
+                   alt="{cancellazioneInvio}">
+            <input type="button" onclick="seiSicuroCanc('no');" value="{annullaRichiesta}" alt="{annullaRichiesta}">
+        </div>
+    </div>
+
+    <!-- annullamento -->
+    <div id="idMascheraAnnullamento">
+        <h2 class="titolo">{annullamento}</h2>
+
+        <div id="scatolaAnnullamento">
+            <table>
+                <tr>
+                    <td width="60%">
+                        <h3>&#x21D3; Selezionare un ufficio per l'annullamento del codice prelievo</h3>
+                    </td>
+                    <td>
+                        Nella lista si trova sempre il minimo di un ufficio, se presenti pi&ugrave; di uno, selezionare
+                        il corretto.
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <select name="Ufficio" title="Ufficio" id="idSelectUfficioAnnullamento"
+                                onChange="setDescrizione('idSelectUfficioAnnullamento')"></select>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="60%">
+                        <h3>&#x21D3; Selezionare dalla lista sottostante il motivo dell' annullamento
+                            desiderato</h3>
+                    </td>
+                    <td>
+                        Motivazione selezionata completa:
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="ModelloMotivoAnnullamento" title="ModelloMotivoAnnullamento"
+                                onChange="setReloadModelloMotivoAnnullamento()"
+                                id="idModelloMotivoAnnullamento"></select>
+                    </td>
+                    <td>
+                        <textarea id="idMotivoDiAnnullamento" title="Motivo Annullamento" readonly="readonly"
+                                  name="motivoDiAnnullamento" onkeyup="hndChar(this);" disabled="disabled"></textarea>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="mostrameloAnn">
+            <input type="button" id="b7" name="b7" title="{annullamentoInvio}" value="{annullamentoInvio}"
+                   onclick="seiSicuroAnn('si');"/>&emsp;
+            <input type="button" id="b8" name="b8" title="{annullaRichiestaAlt}" value="{annullaRichiesta}"
+                   onclick="NascondiListaRichieste(2,'idMascheraAnnullamento');"/>
+        </div>
+
+        <div id="confermaAnnullamento">
+            <h2>ATTENZIONE! confermi di voler inviare la richiesta di annullamento?</h2>
+            <input type="button" id="callConfirmAnn" onclick="checkExistRichDuplicati();" value="{invio}"
+                   alt="{annullamentoInvio}">
+            <input type="button" onclick="seiSicuroAnn('no');" value="{annullaRichiesta}" alt="{annullaRichiesta}">
+        </div>
+    </div>
+{/fragment}
+
+</html>

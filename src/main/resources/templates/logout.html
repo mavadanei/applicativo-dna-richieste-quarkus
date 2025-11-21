@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="/css/Base.css?v={appVersion}"/>
+    <link rel="stylesheet" type="text/css" href="/css/Style.css?v={appVersion}"/>
+    <title>Hidden Logout</title>
+</head>
+
+<body onload="renderLogout();">
+
+    {#include header$intestazione /}
+
+    <div id="logout">
+        <h1>L'Utente
+        
+        {#if loggedUser != null}
+            {loggedUser.username}
+        {/if}
+        
+        ha effettuato il Logout</h1>
+        <h2>Tempo Start Sessione: {sessionCreationTime}</h2>
+        <h2>Identificativo Sessione: {sessionId}</h2>
+    </div>
+
+    <script>
+        function renderLogout() {
+            setTimeout(function() {
+                window.location.href = '{urlLogOff}';
+            }, 50);
+        }
+    </script>
+
+</body>
+</html>

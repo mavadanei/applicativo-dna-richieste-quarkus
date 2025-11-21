@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment HelpRicercaAnagrafica}
+
+<div id="Help_ricerca_Anagrafica">
+
+    <div id="tabs_ricercaAnagrafica">
+
+        <ul id="ricercaAnagrafica">
+            <li id="helRicAna1">
+                <a href="#tabs_ricercaAnagrafica-1">{RicercaAnagrafica}</a>
+            </li>
+            <li id="helRicAna2">
+                <a href="#tabs_ricercaAnagrafica-2">{RicercaAnagrafica2}</a>
+            </li>
+        </ul>
+
+        <div id="tabs_ricercaAnagrafica-1">
+           {#include Help/BlockRicercaAnaA$BlockRicercaAnaA indexBlockRicAna='D' /}
+        </div>
+
+        <div id="tabs_ricercaAnagrafica-2">
+            {#include Help/BlockRicercaAnaB$BlockRicercaAnaB iBlockRicAnaB='D' /}
+        </div>
+
+    </div><!-- tabs -->
+
+</div><!-- main -->
+
+{/fragment}
+</html>

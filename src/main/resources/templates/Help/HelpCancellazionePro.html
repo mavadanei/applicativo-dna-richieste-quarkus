@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment HelpCancellazionePro}
+
+<div id="Help_Main_proroga">
+
+    <div id="tabs_proroga">
+        <ul id="cancellazioneProroga">
+            <li id="helpCancPro1"><a href="#tabs_proroga-1">{InserimentoCancPro1}</a></li>
+            <li id="helpCancPro2"><a href="#tabs_proroga-2">{InserimentoCancPro2}</a></li>
+            <li id="helpCancPro3"><a href="#tabs_proroga-3">{InserimentoCancPro3}</a></li>
+            <li id="helpCancPro4"><a href="#tabs_proroga-4">{InserimentoCancPro4}</a></li>
+        </ul>
+
+        <div id="tabs_proroga-1">
+            {#include Help/BlockRicercaAnaA$BlockRicercaAnaA indexBlockRicAna='A' /}
+        </div>
+
+        <div id="tabs_proroga-2">
+            {#include Help/BlockRicercaAnaB$BlockRicercaAnaB iBlockRicAnaB='A' /}
+        </div>
+
+        <div id="tabs_proroga-3">
+            <ol>
+                <li>A seguito della selezione, l'interfaccia presenta una schermata dalla quale è necessario selezionare i due parametri necessari per il completamento della richiesta: l'ufficio di lavorazione al quale verrà inviata la richiesta, ed il modello del motivo della cancellazione.</li>
+                <li>Ufficio di lavorazione: è l'ufficio che prenderà in carico la richiesta di cancellazione, dandone esito positivo o negativo. È possibile trovare nella tendina a scomparsa più di un ufficio associato, è compito dell'operatore decidere a quale ufficio inviare la {RichCancPro}.</li>
+                <li>Modello del motivo della cancellazione: è il comma di legge per il quale viene richiesta la cancellazione del codice prelievo; è necessario selezionare dal menù a tendina il motivo appropriato, la selezione mostrerà nel campo adiacente la descrizione del motivo (per maggior chiarezza al riguardo).</li>
+                <li>{azione.raw} Premendo il pulsante {annullaRichiesta} si annulla il processo di {RichCancProroga} e si perdono i dati finora inseriti, l'operazione andrà eseguita nuovamente, la {RichCancProroga} non verrà creata né inviata.</li>
+                <li>{azione.raw} Premendo il pulsante {cancellazioneInvio}, vista l'importanza della richiesta, si presenta all'operatore un'ulteriore schermata per confermare l'invio della richiesta col pulsante {cancellazioneInvio}. La pressione invece del pulsante annulla il processo di {RichCanc} e si perdono i dati finora inseriti, l'operazione andrà eseguita nuovamente, la {RichCanc} non verrà creata né inviata.</li>
+                <li>{iconaHelp.raw} Viene creata una lettera di richiesta relativa all'operazione, da archiviare per atti di ufficio, e viene valorizzata la data dell'invio della richiesta.</li>
+            </ol>
+        </div>
+
+        <div id="tabs_proroga-4">
+            {#include Help/BlockRisposta$BlockRisposta }
+                {#param iBlockRisp='B'}
+            {/include}
+        </div>
+
+    </div>
+</div>
+
+{/fragment}
+</html>

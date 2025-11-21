@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment helper}
+<div>
+    <div>
+        <div id="HelpBar">
+            <button type="button" id="guida" title="Consulta la guida utente">
+                GUIDA UTENTE
+            </button>
+            <span>
+                <a class="manualeUtente"
+                title="Clicca per scaricare il pdf della guida utente"
+                href="/img/Manuale_Utente_DNA_WEB_REV5.pdf">
+                    <i class="fa fa-download" aria-hidden="true"></i> 
+                    Manuale
+                </a>
+            </span>
+        </div>
+
+        <div id="HelpContent"><!-- contenitore -->
+
+            <div id="HelpComandi">
+                <span id="contenitoreComandi">
+                    <button type="button" id="guidaGenerica"
+                            title="Premi per mostrare / nascondere la guida generica sull'applicativo">
+                        <i class="fa fa-eye fa-lg" aria-hidden="true"></i> 
+                        Mostra guida generica
+                    </button>
+                    <button type="button" id="MyButton" title="Premi per resettare lo stato della guida utente"
+                            onclick="Refresh_Help();">
+                        <i class="fa fa-refresh fa-lg fa-fw" aria-hidden="true"></i> 
+                        Ricarica guida utente
+                    </button>
+                    <button id="Nascondi" type="button"
+                            title="Premi per nascondere la testata grafica e lavorare a schermo pieno"
+                            onclick="landscape();">
+                        <i class="fa fa-desktop fa-lg" aria-hidden="true"></i> 
+                        Visualizza a schermo intero
+                    </button>
+                </span>
+            </div>
+            <br/>
+            <br/>
+            <span class="cosaFare">Descrizione operazioni effettuabili:</span>
+
+            {#include Help/HelpGenerico$HelpGenerico index='A' /}
+
+            <div id="HelpContestuale">
+                <div id="accordion">
+
+                    <!-- Ripetizione -->
+                    {#if loggedUser != null && loggedUser.ripetizione == '1'}
+                        <h3 class="ripetizione">{RichRipetizione}</h3>
+                        <div class="ripetizione">
+                            {#include Help/HelpRipetizione$HelpRipetizione /}
+                        </div>
+                    {/if}
+
+                    <!-- Annullamento -->
+                    {#if loggedUser != null && (loggedUser.ripetizione == 1 || loggedUser.cancellazione == 1)}
+                        <h3 class="annullamento">{RichAnnullamento}</h3>
+                        <div class="annullamento">
+                            {#include Help/HelpAnnullamento$HelpAnnullamento /}
+                        </div>
+                    {/if}
+
+                    <!-- Codifica -->
+                    {#if loggedUser != null && loggedUser.codifica == 1}
+                        <h3 class="codifica">{RichCodifica}</h3>
+                        <div class="codifica">
+                            {#include Help/HelpCodifica$HelpCodifica /}
+                        </div>
+                    {/if}
+
+                    <!-- Modifica -->
+                    {#if loggedUser != null && loggedUser.modifica == 1}
+                        <h3 class="modifica">{RichModificaConvalida}</h3>
+                        <div class="modifica">
+                            {#include Help/HelpModifica$HelpModifica /}
+                        </div>
+                    {/if}
+
+                    <!-- Decodifica -->
+                    {#if loggedUser != null && loggedUser.decodifica == 1}
+                        <h3 class="decodifica">{RichDecodifica}</h3>
+                        <div class="decodifica">
+                            {#include Help/HelpDecodifica$HelpDecodifica /}
+                        </div>
+                    {/if}
+
+                    <!-- Cancellazione -->
+                    {#if loggedUser != null && loggedUser.cancellazione == 1}
+                        <h3 class="cancellazione">{RichCanc}</h3>
+                        <div class="cancellazione">
+                            {#include Help/HelpCancellazione$HelpCancellazione /}
+                        </div>
+
+                        <h3 class="proroga">{RichCancPro}</h3>
+                        <div class="proroga">
+                            {#include Help/HelpCancellazionePro$HelpCancellazionePro /}
+                        </div>
+                    {/if}
+
+                </div><!-- fine accordion -->
+
+                <div class="ricercaAnagrafica">
+                    {#include Help/HelpRicercaAnagrafica$HelpRicercaAnagrafica /}
+                </div>
+
+                <div class="ricercaDecodifica">
+                    {#include Help/HelpRicercaDecodifica$HelpRicercaDecodifica /}
+                </div>
+
+                {#include Help/HelpGenerico$HelpGenerico index='B' /}
+
+            </div><!-- fine contestuale -->
+        </div> <!-- fine #HelpContent -->
+    </div>
+</div>
+{/fragment}
+
+</html>

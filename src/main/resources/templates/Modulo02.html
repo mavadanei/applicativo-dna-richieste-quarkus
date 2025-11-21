@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    {#fragment testata}
+        <meta charset="utf-8"/>
+        <meta name="author" content="Polizia Scientifica"/>
+        <meta name="copyright" content="Polizia Scientifica"/>
+        <meta http-equiv="cache-control" content="max-age=0"/>
+        <meta http-equiv="cache-control" content="no-cache"/>
+        <meta http-equiv="expires" content="0"/>
+        <meta http-equiv="pragma" content="no-cache"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- JavaScript -->
+        <script type="text/javascript" src="/javascript/jquery-3.4.1.min.js?v={appVersion}"></script>
+        <script type="text/javascript" src="/javascript/jQueryUI/external/jquery/jquery.js?v={appVersion}"></script>
+        <script type="text/javascript" src="/javascript/jQueryUI/jquery-ui.min.js?v={appVersion}"></script>
+        <script type="text/javascript" src="/javascript/JqueryLib.js?v={appVersion}"></script>
+        <script type="text/javascript" src="/javascript/utils.js?v={appVersion}"></script>
+        <script type="text/javascript" src="/javascript/nuovaListaRichieste.js?v={appVersion}"></script>
+        <script type="text/javascript" src="/javascript/nuovaListaRichiesteAna.js?v={appVersion}"></script>
+        <script type="text/javascript" src="/javascript/pagingEngine.js?v={appVersion}"></script>
+        <script type="text/javascript" src="/javascript/pagingEngineAna.js?v={appVersion}"></script>
+        
+        <!-- CSS -->
+        <link rel="stylesheet" type="text/css" href="/javascript/jQueryUI/jquery-ui.min.css?v={appVersion}"/>
+        <link rel="stylesheet" type="text/css" href="/css/fontawesome-4.7.0/css/font-awesome.min.css?v={appVersion}"/>
+        <link rel="stylesheet" type="text/css" href="/css/Base.css?v={appVersion}"/>
+        <link rel="stylesheet" type="text/css" href="/css/Style.css?v={appVersion}"/>
+        <link rel="stylesheet" type="text/css" href="/css/Tables.css?v={appVersion}"/>
+        <link rel="stylesheet" type="text/css" href="/css/Help.css?v={appVersion}"/>
+
+        <title>{contextName} | {appName}</title>
+
+        <script type="text/javascript">
+            $(document).ready(function() {
+                var activeTab_ = {tabDefault};
+                $(".blocco-tab").hide(); 
+                $("ul.tabs li").eq(activeTab_).addClass("active").show();
+                $(".blocco-tab").eq(activeTab_).show();
+                $(".contenitore_tabs").addClass("active").show();
+
+                $("ul.tabs li").click(function() {
+                    $("ul.tabs li").removeClass("active");
+                    $(this).addClass("active");
+                    $(".blocco-tab").hide();
+
+                    var activeTab = $(this).find("a").attr("href");
+                    $(activeTab).fadeIn(1200);
+                    return false;
+                });
+            });
+        </script>
+    {/fragment}
+    
+</head>
+
+</html>

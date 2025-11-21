@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment Modulo01}
+<div>
+    <div>
+        <ul class="tabs" id="Menu">
+            {#if loggedUser != null && (loggedUser.decodifica == 1 || loggedUser.cancellazione == 1)}
+                <li>
+                    <a class="pulsante" href="#prelievo">{prelievo}</a>
+                </li>
+            {/if}
+
+            {#if loggedUser != null && (loggedUser.modifica == 1 || loggedUser.codifica == 1 || loggedUser.ripetizione == 1)}
+                <li>
+                    <a class="pulsante" href="#anagrafica">{anagrafica}</a>
+                </li>
+            {/if}
+        </ul>
+
+        <div class="contenitore_tabs">
+            <div id="prelievo" class="blocco-tab">
+                {#include nuovaListaRichieste$nuovaListaRichieste /}
+            </div>
+            <div id="anagrafica" class="blocco-tab">
+                {#include nuovaListaAnagrafica$nuovaListaAnagrafica /}
+            </div>
+        </div>
+    </div>
+</div>
+{/fragment}
+
+</html>

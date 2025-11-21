@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment intestazione}
+<div>
+    <header>
+        <div id="MinisteroBar">
+            <span>{dealer} - {nowYear}</span>
+        </div>
+
+        <div id="BarraUtente">
+
+            <div id="UtenteLoggato" title="Utente connesso">
+                <i class="fa fa-user-circle fa-lg" aria-hidden="true"></i>
+                <span>{loggedUser.username ?: ''}</span>
+            </div>
+
+            <div id="LabelUfficio" title="Ufficio di appartenenza">
+                <i class="fa fa-briefcase fa-lg" aria-hidden="true"></i>
+                <span>{loggedUser.ufficioDescrizione ?: ''}</span>
+            </div>
+
+            <div id="PulsanteEsci">
+                <a title="Premere per uscire dall'applicativo e tornare alla login" onclick="esci()"
+                href="javascript:void(0);">
+                    <i class="fa fa-lg fa-sign-out" aria-hidden="true"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <div id="brand">
+            <span class="nomeapplicativo ditino" title="Home" onclick="reloadMainPage();">{contextName}</span>
+            <span class="applicativo">{appName}</span>
+            <img src="/img/logo_polizia_scientifica.gif" class="poliziaScientifica" title="Polizia Scientifica"/>
+        </div>
+
+        <div id="ErrorBar">
+            <!-- barra di errore  -->
+            <i class="fa fa-exclamation-circle fa-2x" aria-hidden="true"></i> ATTENZIONE!
+            <span id="ErrorText"></span>
+        </div>
+    </header>
+</div>
+{/fragment}
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment HelpCancellazione}
+
+<div id="Help_Main_cancellazione">
+
+    <div id="tabs_cancellazione">
+        <ul id="Cancellazione">
+            <li id="helpCanc1">
+                <a href="#tabs_cancellazione-1">{InserimentoCanc1}</a>
+            </li>
+            <li id="helpCanc2">
+                <a href="#tabs_cancellazione-2">{InserimentoCanc2}</a>
+            </li>
+            <li id="helpCanc3">
+                <a href="#tabs_cancellazione-3">{InserimentoCanc3}</a>
+            </li>
+        </ul>
+
+        <div id="tabs_cancellazione-1">
+            <ul>
+                <li>{azione.raw} Inserire un codice prelievo valido nell'apposito campo e poi premere il pulsante {RichCanc} per procedere al passaggio successivo.</li>
+                <li>{iconaHelp.raw} ATTENZIONE! Il sistema impedirà la cancellazione (dopo aver confermato tutti i passaggi) se al codice prelievo sono associate una o più proroghe. Si ricevono in questo caso istruzioni sul da farsi.</li>
+                <li>{iconaHelp.raw} A questo punto la {RichCanc} non è stata ancora creata definitivamente né inviata all' {AppMon.raw}.</li>
+                <li>{iconaHelp.raw} L'operazione è annullabile nel passaggio successivo, qualora fosse necessario (Es: inserimento di un codice prelievo presente a sistema ma non il desiderato).</li>
+            </ul>
+        </div>
+
+        <div id="tabs_cancellazione-2">
+            <ol>
+                <li>{azione.raw} A seguito dell'inserimento del codice prelievo, l'interfaccia presenta una schermata dalla quale è necessario selezionare i due parametri necessari per il completamento della richiesta: l'ufficio di lavorazione al quale verrà inviata la richiesta, ed il modello motivo della cancellazione.</li>
+                <li>Ufficio di lavorazione: è l'ufficio che prenderà in carico la richiesta di cancellazione, dandone esito positivo o negativo. È possibile trovare nella tendina a scomparsa più di un ufficio associato, è compito dell'operatore decidere a quale ufficio inviare la {RichCanc}.</li>
+                <li>Modello del motivo della cancellazione: è il comma di legge per il quale viene richiesta la cancellazione del codice prelievo; è necessario selezionare dal menù a tendina il motivo appropriato, la selezione mostrerà nel campo adiacente la descrizione del motivo (per maggior chiarezza al riguardo).</li>
+                <li>{azione.raw} Premendo il pulsante {annullaRichiesta} si annulla il processo di {RichCanc} e si perdono i dati finora inseriti, l'operazione andrà eseguita nuovamente, la {RichCanc} non verrà creata né inviata.</li>
+                <li>{iconaHelp.raw} Viene creata una lettera di richiesta relativa all'operazione, da archiviare per atti di ufficio, e viene valorizzata la data dell'invio della richiesta.</li>
+            </ol>
+        </div>
+
+        <div id="tabs_cancellazione-3">
+            {#include Help/BlockRisposta$BlockRisposta }
+                {#param iBlockRisp='A'}
+            {/include}
+        </div>
+
+    </div>
+</div>
+
+{/fragment}
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment HelpDecodifica}
+
+<div id="Help_Main_decodifica">
+
+    <div id="tabs_decodifica">
+        <ul id="Decodifica">
+            <li id="helpDeco1">
+                <a href="#tabs_decodifica-1">{InserimentoDeco1}</a>
+            </li>
+            <li id="helpDeco2">
+                <a href="#tabs_decodifica-2">{InserimentoDeco2}</a>
+            </li>
+            <li id="helpDeco3">
+                <a href="#tabs_decodifica-3">{InserimentoDeco3}</a>
+            </li>
+        </ul>
+
+        <div id="tabs_decodifica-1">
+            <ul>
+                <li>{azione.raw} Inserire un codice prelievo nell'apposito campo e poi premere il pulsante {decodifica} per procedere al passaggio successivo.</li>
+                <li>{iconaHelp.raw} Il sistema impedisce l'immissione di un valore vuoto o di un codice di lunghezza inferiore ai 12 caratteri, dandone un avviso (a scomparsa automatica) nella parte superiore dello schermo.</li>
+                <li>{iconaHelp.raw} A questo punto La richiesta non è stata ancora creata definitivamente né inviata all' {AppMon.raw}.</li>
+                <li>{iconaHelp.raw} L'operazione è annullabile nel passaggio successivo, qualora fosse necessario (Es: inserimento di un codice prelievo presente a sistema ma non il desiderato).</li>
+            </ul>
+        </div>
+
+        <div id="tabs_decodifica-2">
+            <ul>
+                <li>{azione.raw} A seguito dell'inserimento del codice prelievo, l'interfaccia mostra adesso una schermata dalla quale è necessario selezionare l'ufficio di lavorazione al quale verrà inviata la richiesta.</li>
+                <li>È possibile trovare nella tendina a scomparsa più di un ufficio associato, è compito dell'operatore decidere a quale ufficio inviare la richiesta. Di default viene selezionata la prima voce.</li>
+                <li>{iconaHelp.raw} Il sistema verifica la presenza del codice prelievo nella banca dati DNA, e se non presente lo rende noto.</li>
+                <li>Premendo il pulsante {annullaRichiesta} si annulla tutto il processo di richiesta e si perdono i dati finora inseriti, l'operazione andrà ripetuta dall'inizio, la richiesta non verrà creata né inviata.</li>
+                <li>Se si conferma premendo il pulsante {decodificaInvio}, La richiesta viene inviata, ed è in attesa di lavorazione da parte dell'ufficio dell' {AppMon.raw} alla quale è stata inviata.</li>
+                <li>{iconaHelp.raw} Verrà creata, nella sezione RICHIESTA PER CODICE PRELIEVO, una lettera di richiesta relativa all'operazione, da archiviare per atti di ufficio e verrà valorizzata la data dell'invio della richiesta.</li>
+                <li>{iconaHelp.raw} Il sistema procede altrettanto ad effettuare la richiesta della quadratura dei dati del cartellino, mostrando l'icona {richAttesaQuadratura.raw} per un breve periodo di tempo nella colonna STATO.</li>
+            </ul>
+        </div>
+
+        <div id="tabs_decodifica-3">
+            {#include Help/BlockRisposta$BlockRisposta }
+                {#param iBlockRisp='D'}
+            {/include}
+        </div>
+
+    </div>
+
+</div>
+
+{/fragment}
+</html>

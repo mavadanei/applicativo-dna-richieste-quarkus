@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment HelpRipetizione}
+
+<div id="Help_Main_Ripetizione">
+
+    <div id="tabs_ripetizione">
+        <ul id="Ripetizione">
+            <li id="helRipetizione1">
+                <a href="#tabs_ripetizione-1">{InserimentoRipeti1}</a>
+            </li>
+            <li id="helRipetizione2">
+                <a href="#tabs_ripetizione-2">{InserimentoRipeti2}</a>
+            </li>
+            <li id="helRipetizione3">
+                <a href="#tabs_ripetizione-3">{InserimentoRipeti3}</a>
+            </li>
+            <li id="helRipetizione4">
+                <a href="#tabs_ripetizione-4">{InserimentoRipeti4}</a>
+            </li>
+            <li id="helRipetizione5">
+                <a href="#tabs_ripetizione-5">{InserimentoRipeti5}</a>
+            </li>
+        </ul>
+
+        <div id="tabs_ripetizione-1">
+            {#include Help/BlockRicercaAnaA$BlockRicercaAnaA indexBlockRicAna='E' /}
+        </div>
+
+        <div id="tabs_ripetizione-2">
+            {#include Help/BlockRicercaAnaB$BlockRicercaAnaB iBlockRicAnaB='E' /}
+        </div>
+
+        <div id="tabs_ripetizione-3">
+            <ol>
+                <li>
+                    È necessario, per finalizzare la {RichRipetizione}, inserire l'ufficio al quale inviarla.
+                    La schermata mostra in una selezione a tendina uno o più uffici, dipendentemente dalla configurazione
+                    dell'ufficio dell'operatore; la selezione di un ufficio è obbligatoria per finalizzare l'invio della richiesta.
+                </li>
+                <li>Nella parte superiore dello schermo vengono mostrate, per
+                    agevolare l'utente nel processo, le informazioni selezionate nel
+                    passaggio precedente.
+                </li>
+                <li>È possibile annullare l'operazione e tornare alla
+                    schermata precedente, in questo caso, si visualizzano nuovamente i
+                    risultati della ricerca effettuata in precedenza, e si può
+                    selezionare un dato differente.
+                </li>
+                <li>
+                    A seguito della pressione del pulsante {InviaRichiestaRipetizione}, si aprirà una finestra di pop-up
+                    nella quale verranno richiesti i dati del provvedimento di Autorità Giudiziaria.
+                </li>
+            </ol>
+        </div>
+
+        <div id="tabs_ripetizione-4">
+            <ol>
+                <li>
+                    Prima dell'invio effettivo della richiesta di {RichRipetizione}, verranno richiesti i dati relativi
+                    al Provvedimento di Autorità Giudiziaria.
+                </li>
+                <li>Nello specifico verrà richiesto di indicare:</li>
+                <li></li>
+                <li>- Motivo della richiesta.</li>
+                <li>- Ufficio dell'autorità che dispone la ripetizione.</li>
+                <li>- Numero di protocollo della disposizione.</li>
+                <li>- Data della disposizione.<br></li>
+                <li>
+                    A seguito della pressione del pulsante {InviaRichiestaRipetizione}, la richiesta viene inserita a
+                    sistema e diventa visibile all'{AppMon.raw},
+                </li>
+            </ol>
+        </div>
+
+        <div id="tabs_ripetizione-5">
+            {#include Help/BlockRisposta$BlockRisposta }
+                {#param iBlockRisp='F'}
+            {/include}
+        </div>
+
+    </div>
+</div>
+
+{/fragment}
+</html>

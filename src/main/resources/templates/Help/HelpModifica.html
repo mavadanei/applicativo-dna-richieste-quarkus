@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment HelpModifica}
+
+<div id="Help_Main_modifica">
+
+    <div id="tabs_modifica">
+        <ul id="Modifica">
+            <li id="helpModifica1">
+                <a href="#tabs_modifica-1">{InserimentoModiCon1}</a>
+            </li>
+            <li id="helpModifica2">
+                <a href="#tabs_modifica-2">{InserimentoModiCon2}</a>
+            </li>
+            <li id="helpModifica3">
+                <a href="#tabs_modifica-3">{InserimentoModiCon3}</a>
+            </li>
+            <li id="helpModifica4">
+                <a href="#tabs_modifica-4">{InserimentoModiCon4}</a>
+            </li>
+        </ul>
+
+        <div id="tabs_modifica-1">
+            {#include Help/BlockRicercaAnaA$BlockRicercaAnaA indexBlockRicAna='C' /}
+        </div>
+
+        <div id="tabs_modifica-2">
+            {#include Help/BlockRicercaAnaB$BlockRicercaAnaB iBlockRicAnaB='C' /}
+        </div>
+
+        <div id="tabs_modifica-3">
+            <p>
+                Per concludere la {RichModificaConvalida}, inserire l'ufficio al quale inviarla e la nuova motivazione del motivo della proroga che andrà a sostituire nella base dati la precedente.
+                <br>
+                La schermata mostra nella prima selezione a tendina uno o più uffici, (dipendentemente dalla configurazione dell'ufficio dell'operatore);
+                nella seconda tendina sottostante si trova l'elenco completo dei motivi della convalida
+                <br>
+                <b>la selezione di un ufficio e di un nuovo motivo sono obbligatorie per l'invio della richiesta.</b>
+            </p>
+            <ol>
+                <li>Selezionare un ufficio al quale inviare la {RichModificaConvalida}</li>
+                <li>Selezionare un motivo della convalida da inserire nella base dati in sostituzione al precedente verbalizzato.</li>
+            </ol>
+            <span>{iconaHelp.raw}</span> Nella schermata vengono mostrate, per agevolare l'utente nel processo,
+            <u>le informazioni selezionate nei due passaggi passaggi precedenti, ricerca e selezione.</u>
+            <br>
+            <span>{iconaHelp.raw}</span> È possibile annullare l'operazione e tornare alla schermata precedente, in questo caso, si visualizzano nuovamente i risultati della ricerca effettuata in precedenza e si può selezionare un dato differente.
+            <br>
+            <span>{iconaHelp.raw} A seguito della pressione del pulsante {RichModificaConvalida}, la richiesta viene inserita a sistema e diventa visibile all' {AppMon.raw}.</span>
+        </div>
+
+        <div id="tabs_modifica-4">
+            {#include Help/BlockRisposta$BlockRisposta }
+                {#param iBlockRisp='E'}
+            {/include}
+        </div>
+
+    </div>
+</div>
+
+{/fragment}
+</html>

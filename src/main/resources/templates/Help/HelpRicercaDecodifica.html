@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment HelpRicercaDecodifica}
+
+<div id="Help_ricerca_Decodifica">
+
+    <div id="tabs_ricercaDecodifica">
+        <ul id="ricercaDecodifica">
+            <li id="helRicDeco1">
+                <a href="#tabs_ricercaDecodifica-1" title="#tabs_ricercaDecodifica-1"></a>
+            </li>
+        </ul>
+
+        <div id="tabs_ricercaDecodifica-1">
+            <ul>
+                <li>
+                    {azione.raw} Inserire un codice prelievo nell'apposito campo e poi premere il pulsante
+                    {#if loggedUser != null && loggedUser.cancellazione == '1' && loggedUser.decodifica == '1'}
+                        <b>{decodifica}</b> oppure il pulsante <b>{cancellazione}</b>, dipendentemente dall'operazione che si intende svolgere
+                    {#else if loggedUser != null && loggedUser.cancellazione != '1' && loggedUser.decodifica == '1'}
+                        <span>{decodifica} per procedere al passaggio successivo.</span>
+                        <span>{cancellazione} per procedere al passaggio successivo.</span>
+                    {/if}
+                </li>
+
+                <li>{iconaHelp.raw} Il sistema impedisce l'immissione di un valore vuoto o di un codice di lunghezza inferiore ai 12 caratteri, dandone un avviso (a scomparsa automatica) nella parte superiore dello schermo.</li>
+                <li>{iconaHelp.raw} A questo punto la richiesta non è stata ancora creata definitivamente né inviata all'{AppMon.raw}.</li>
+                <li>{iconaHelp.raw} L'operazione è annullabile nel passaggio successivo, qualora fosse necessario (Es: inserimento di un codice prelievo presente a sistema ma non il desiderato).</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+{/fragment}
+</html>

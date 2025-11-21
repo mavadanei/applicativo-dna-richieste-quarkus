@@ -1,0 +1,898 @@
+/*********************************/
+/* Foglio di stile DNA RICHIESTE */
+/*********************************/
+
+/******************/
+/* SEZIONE HEADER new */
+/******************/
+
+header {top: 0px;
+left: 0px;	
+height: 9.2em;
+box-shadow: 2px 2px 5px steelblue;
+box-sizing: border-box;
+z-index: 1;
+font-family: 'Titillium Web', sans-serif;
+}
+
+#flag {
+height: 0.9em;	
+margin-bottom: 0.1em;
+}
+
+#verde, #bianco, #rosso {
+width: 100%;
+float: left;
+height: 0.3em;
+display: block;
+position: relative;	
+}
+
+#verde {background-color: green;}
+#bianco {background-color: white;}
+#rosso {background-color: red;}		
+.arancio {background-color: orangered;}
+.orange {color: #993333;}
+
+/* shared */
+#header, #MinisteroBar, #BarraUtente, #UtenteLoggato, #LabelUfficio,
+	#divFooter, #divFooterAna, #PulsanteEsci {
+	font-family: 'Titillium Web', sans-serif;
+}
+
+#MinisteroBar, #BarraUtente {display: block;}
+
+#UtenteLoggato, #LabelUfficio {position: relative;
+	display: inline-block;
+	height: 1.6em;
+	line-height: 1.6em;
+}
+
+#LabelUfficio, #LabelUfficio span, #UtenteLoggato {
+	padding-left: 0.5em;
+	padding-right: 0.5em;
+}
+
+#MinisteroBar, #BarraUtente, #header {
+	letter-spacing: 1px;
+}
+
+/* primo div per il ministero */
+#MinisteroBar {padding-left: 1em;
+    width: auto;
+    height: 1.5em;   
+    font-size: 1.1em;
+    line-height: 1.5em;
+    color: #ffffff;
+    letter-spacing: 1px;
+    font-weight: bold;
+    background: rgb(134,44,42);
+	background: linear-gradient(90deg, rgba(134,44,42,1) 0%, rgba(134,44,42,1) 70%, rgba(255,255,255,1) 95%);
+}
+/* barra contenente username, ufficio e il tasto esci */
+#BarraUtente {height: 1.1em;
+	width: 100%;
+	font-weight: bold;
+	z-index: 1000;
+	font-size: 1.3em;	
+	vertical-align: middle;
+}
+
+#LabelUfficio {
+	display: inline-block;
+	background-color: #369be2;
+	color: #ffffff;
+	float: left;
+	width: auto;
+	max-width: 79%;
+	text-align: left;
+	border-bottom-right-radius: 1.5em;
+	text-shadow: 3px 1px 3px rgb(13, 57, 89);
+	padding-right: 1em;
+}
+
+#UtenteLoggato {
+	float: left;
+	width: auto;
+	max-width: 20%;
+	text-align: left;
+	background-color: #2c68a6;
+	color: #ffffff;
+	text-shadow: 3px 1px 3px rgb(13, 57, 89);
+}
+
+#PulsanteEsci {
+position: relative;
+display: inline-block;
+float: right;
+top:-1.25em;
+height: 1.4em;
+line-height: 1.1em;	
+width: 2.5%;
+padding-left: 0.5em;
+margin-right: 0.7em;
+}
+
+#PulsanteEsci a {color: #862c2a;}
+
+#PulsanteEsci a:hover {color: #EEDFA4 !important;}
+
+/* Nome applicazione e grafica */
+#brand {
+	box-sizing: border-box;
+	position: absolute;
+	display: inline-block;			
+	left: 0px;
+	width: 100%;
+	color: #0066cc;	
+	height: 4.2em;
+	padding-bottom: 0.5em;
+}
+
+#brand .nomeapplicativo {font-family: Michroma, Geneva, Helvetica, Arial, sans-serif;
+	font-size: 3.6em;
+	padding-left: 0.7em;
+	padding-right: 1em;
+	padding-bottom: 0.25em;
+	color: #2c68a6;
+}
+
+#brand .applicativo {font-size: 1.8em;									   				
+	font-weight: bold;
+}
+
+.poliziaScientifica {position: absolute;
+    vertical-align: middle;
+    top: -2.8em;
+    right: 2em;
+    height: 8em;    
+    padding: 0.3em;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 1px 1px 5px #ffcc33; 
+}
+
+
+
+
+.contenitore_tabs {position: relative;
+	top: -1.2em;
+	height: auto !important;
+	overflow: hidden;
+	margin: 0em 1em 0em 1em;
+	padding: 0.25em;	
+	box-shadow: 2px 1px 5px #1b9891;	
+	border-bottom-right-radius: 3em;
+	width: 98%;
+	min-height: 35vh;
+	height: 45vh;
+	}
+
+ /***************/
+/* div ricerca */
+/**************/
+.codPre, .legend {font-size: 1.4em;
+	line-height: 2.4em;
+	font-weight: bold;
+	margin-left: 1em;
+	margin-right: 1em;
+}
+
+#ricerca {display: block;
+    padding: 0.25em 0.25em 0.25em 0.1em;
+    height: 3.6em;
+}
+
+.CodPrelievoSelect{border: 1px solid #993333 !important;
+background-color: #fcebf5 !important;
+}
+
+#idMotivoDiCancellazione, #idMotivoDiAnnullamento, #idMotivoDiAnnullamentoAna {border: 0px solid !important;
+font-size: 1.2em;
+width: 85%;
+vertical-align: middle;
+overflow: hidden;
+display: inline;
+font-weight: bold;
+text-align: left;
+background-color: transparent;
+}
+
+#WarningCancellazione {padding: 0.25em;
+font-family: 'Titillium Web', sans-serif;
+height: auto;
+font-size: 1.4em;
+font-weight: bold;
+text-align: left;
+color: #FF6347;	
+}
+
+.campiObbligatori {padding-top: 0.6em;
+	float: right;
+	color: #2c68a6;
+	font-weight: bold;
+}
+
+#ErrorBar {
+	font-family: 'Titillium Web', sans-serif;
+	display: none;
+	background-color: #dc3545;
+	color: #f8f9fa;
+	min-height: 2em;
+	height: auto;
+	font-size: 1.5em;
+	margin-top: 0.2em;
+	padding-left: 1.5em;
+	padding-top: 0.25em;
+	padding-bottom: 0.25em;
+	text-transform: uppercase;
+	border-bottom-left-radius: 3em;
+	border-bottom-right-radius: 3em;
+	z-index: 10;
+	position: absolute;
+	width:100%;
+}
+
+/* shared */
+#openElimina, #richiestaDecodificaAna, 
+#idMascheraCancellazione, #richiestaDecodifica, #idMascheraAnnullamento,
+#CancProroga, #ModMotivoProroga, 
+#idSelezionaMotivo, #richiestaAnnullamentoAna
+{top: 0%;
+left: 2%;
+min-height: 40%;
+width: 99%;
+text-align: center;
+padding: 0.25em;	
+background-color: #F8F8F8;	
+overflow: hidden;
+border-bottom-right-radius: 1em;
+border-top-right-radius: 1em;
+border: 1px solid  #C0C0C0;
+margin: 0.25em;
+}
+
+#idMascheraCancellazione, #richiestaDecodifica, #idMascheraAnnullamento {display: none;}
+
+/* risultato ricerca anagrafica */
+#openUserList {position: relative;
+	top: 0em;
+	width: 100%;
+	min-height: 35%;
+	height: auto;
+	z-index: 110;
+	text-align: center;
+	padding: 0.25em;
+	display: none;		
+}
+
+#openUserList2 { align: left;}
+
+#results, #afterResults {display: none;}
+/* #comandiRichiesteAnagrafica */ 
+.titolo {
+background-color: #2c68a6;
+padding-left:1em;
+color: #e9fbfa;
+/*color: #2c68a6;*/
+text-align: left !important;
+}
+
+
+.command {text-align: right;
+padding: 0.25em;
+border-bottom-right-radius: 3em;
+border-top-right-radius: 3em;
+border: 0px;
+}
+
+.legendaPrelievo {float: left;
+position: relative;	
+}
+
+.colorePRELIEVO, .colorePROROGA, .coloreCONSANGUINEO {padding-top: 0.5em;
+padding-bottom: 0.5em;
+padding-left: 0.25em;
+padding-right: 0.25em;
+color: #e9fbfa;
+border-radius: 1em;
+}
+
+.colorePRELIEVO {margin-left: 0px;}
+
+.colorePROROGA { margin: 0px auto;}
+
+.coloreCONSANGUINEO {margin-right: 0px;}
+
+.colorePRELIEVO {background-color: #b47287;}
+
+.colorePROROGA {background-color: #6b8c70;}
+
+.coloreCONSANGUINEO {background-color: #4a148c;}
+
+/* nuovo codice div in pagina */
+#richiestaRipetizioneAna, #richiestaDecodifica, #CancProroga, #ModMotivoProroga, #idSelezionaMotivo, #richiestaDecodificaAna, #richiestaAnnullamentoAna {
+	
+	display: none; 
+		
+	height: 50%;
+	width: 99%;
+	overflow: hidden;
+	/*background-color: #f8f8ff;*/
+}
+
+.isDisabled, .isDisabled:link, ul.tabs li.active a.isDisabled.pulsante {color: currentColor;
+	cursor: not-allowed;
+	opacity: 0.5;
+	text-decoration: none;
+	background: none;
+	border: 1px solid #2c68a6;
+}
+
+.comandi {display: block;
+background-color: #676d72;
+width: auto;
+float: right;
+border-radius: 2em;	
+}
+
+/* ? */
+.disabilita {color: #2C68A6;
+	background-color: white;
+	-webkit-user-select: none;
+	user-select: none;
+	font-style: italic;
+}
+
+#divFooter, #divFooterAna {text-align: right;
+	width: 98%;
+	height: 3em;
+ }
+
+/* per la legenda a parte */
+#Legenda, #Legenda2 {display: inline;
+	vertical-align: middle;
+	float: left;							  	
+	padding: 0.5em;
+	font-size: 1em;
+	line-height: 2em;
+	height: 3em;
+	vertical-align: middle;	
+	width: 65%;
+	color: #666666;			
+	}
+
+/*#Legenda2 {width: 35%;}*/
+
+.richieste {	
+float: left;
+margin-top: 0.25em;
+margin-right: 0.25em;
+padding-left: 0.25em;
+border-right: 2px dotted #666666;
+}
+
+#legendaColori, #legendaColoriAna {
+	position: absolute;
+	width: 30%;
+	height: 3%;
+	line-height: 3%;
+}
+
+.acceso {display: inline;
+	visibility: visible;
+}
+
+.spento {display: none;
+	visibility: hidden;
+}
+
+/* classi relative alla pagina di messaggio di errore */
+
+/* div contenitore */
+#errore {text-align: center;
+	display: block;
+	position: relative;
+	top: 0em;
+	margin: 0px auto;
+	width: 90%;
+	height: 60%;
+	padding: 0.5em;
+	color: salmon;
+	font-size: 1.2em;
+	padding-bottom: 1em;
+	border-bottom-right-radius: 4em;
+	color: #fff !important;
+	background-color: #f21c0d !important;
+	text-shadow: 1px 1px 3px black;
+	box-shadow: 6px 5px 8px darkgrey;
+}
+
+#headerErrore {width: 15%;
+float: left;
+display: inline;
+min-height: 2.5em;
+border-radius: 1em;
+color: white;
+background-color: orangered;
+border: 1px solid orange;
+}
+
+#definizioneErrore {width: 84%;
+float: right;
+min-height: 2.5em;
+line-height: 2.5em;
+padding: 0.25em;
+border-radius: 1em;
+text-align: left;				
+}
+
+#deb1, #deb2, #deb3  {background-color: orangeRed;
+width: 32.5%;
+float: left;
+visibility: inherit;
+display: inherit;
+margin-left: 0.25em;
+border: 1px solid orange;
+border-radius: 1em;
+padding-bottom: 0.5em;	
+}
+
+#soluzioni {display: inline-block;
+background-color: mediumSeaGreen;
+border: 1px solid darkred;
+width: 99%;
+min-height: 2.5em;
+line-height: 2.5em;
+padding: 0.25em;
+}
+
+#soluzioni h4 {display: inline;	}
+
+#errore a {text-align: center;
+	width: 100%;
+	background-color: white;
+	padding: 0.5em;
+	color: #1d84ce;
+	text-shadow: none !important;
+	font-weight: bold;
+	border-bottom-right-radius: 1em;
+}
+
+#errore a:hover {color: navy;}
+
+#footerErrore {margin-top: 12em;
+	display: block;	
+}
+	
+/* sessione scaduta */
+
+#sessioneDown {text-align: center;
+	display: block;
+	position: relative;
+	top: 7em;
+	margin: 0px auto;
+	width: 75%;
+	height: 10em;
+	padding: 1em 1em 1em 1em;
+	font-size: 1.2em;
+	border-bottom-right-radius: 4em;
+	color: #fff !important;
+	background-color: orange;
+	text-shadow: 1px 1px 3px black;
+	box-shadow: 2px 2px 4px darkgrey;
+}
+
+#InsCodPrel {text-transform: uppercase;
+font-weight: bold;
+font-size: 1.3em;	
+}
+
+#FourGroupsDebug {position: relative;
+font-size: 1em;
+z-index: 100000;
+float: right;
+margin-right: 12em;	
+}
+
+#debugging {visibility: visible;
+display: block;
+margin-bottom: 1em;	
+}
+
+ /**********/
+/* logout */
+/*********/
+#logout {text-align: center;
+margin: 0px auto;
+width: 50%;
+height: 25%;	
+}
+	
+/* decodifica utils */
+.pomelloSX {float: left;
+width: 49%;
+text-align: right;
+}
+
+.pomelloDX {float: left;
+width: 49%;
+}
+
+.blocco50 {display: block;
+float: left;
+width: 49%;
+min-height: 2em;
+text-align: left;
+}
+
+/* ricerca anagrafica */
+#selezionaRicerca {margin-top: 0.25em;
+margin-left: 0.2em;
+margin-right: 0.25em;
+width: 98.5%;
+}
+
+#selezionaRicerca input[type=button] {border-radius: 0.75em !important;
+background-color: #F0F8FF !important;
+color: #1b9891 !important;
+color: #0066cc !important;		
+}
+
+#selezionaRicerca input[type=button]:hover {background-color: #993333  !important;
+color: #F0F8FF  !important;
+}
+
+#radios {color: #208fdf;
+font-weight: bold;
+font-size: 1.23em;
+padding: 0.25em;
+position: relative;
+}
+
+#riepilogoDatiDecod, #riepilogoDatiCanc, #riepilogoDatiCanc2, #riepilogoDatiAnn, #riepilogoDatiAnn2 {background-color: #ffffff;
+font-size: 1.2em;
+padding-top: 0em;
+padding-left: 0.25em;
+display: none;
+width: 99%;	
+color: darkcyan;
+border-left: 4px solid darkcyan;
+}
+
+.resumeData {color: #666666;
+font-weight: bold;	
+}
+
+#comandiEliminazioneDeco, #comandiEliminazioneAna {position: relative;
+	top: -70px;
+	height: 0em;
+	float: right;
+	margin-right: 1.1em;
+}
+
+.avvisocodifica {color: darkred;}
+
+/* Stefano Paganini 04/08/2021 - INIZIO MODIFICA */
+/* POPUPS */
+#openRipetizione {
+	background-color: white;
+	color: #120737;
+	display: none;
+	position: absolute;
+/* 	top: 23%; */
+	left: 25%;
+	min-width: 50%;
+/* 	width: 50%; */
+	width: 80%;
+/* 	height: 100%; */
+	z-index: 100;
+	text-align: center;
+	overflow: hidden;
+}
+
+#openRipetizione th {
+	font-size: 1.5em;
+	font-style: italic;
+}
+
+#rich1 {min-width: 5em;}
+
+#openRipetizione {
+	-webkit-box-shadow: 10px 10px 79px 15px rgba(0, 0, 0, 0.75);
+	-moz-box-shadow: 10px 10px 79px 15px rgba(0, 0, 0, 0.75);
+	box-shadow: 10px 10px 79px 15px rgba(0, 0, 0, 0.75);
+	padding: 0.5em;
+}
+
+#openRipetizione {
+	position: absolute;
+	top: 0%;
+	left: 10%;
+/* 	left: 25%; */
+	color: #1d84ce;
+	text-align: left;
+}
+
+#openRipetizione input[type="text"] {
+	text-align: center;
+	background-color: #1d84ce;
+	color: white;
+	height: 1.4em;
+	margin-bottom: 0.25em;
+	margin-top: 0.25em;
+	font-size: 1em;
+}
+
+.ui-autocomplete { 
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height:200px;
+}
+
+.ui-datepicker {
+    display: none;
+    padding: .2em .2em 0;
+    width: 17em;
+}
+
+.ui-datepicker .ui-datepicker-header {
+    padding: .2em 0;
+    position: relative;
+}
+
+.ui-datepicker .ui-datepicker-prev, .ui-datepicker .ui-datepicker-next {
+    height: 1.8em;
+    position: absolute;
+    top: 2px;
+    width: 1.8em;
+}
+
+.ui-datepicker .ui-datepicker-prev-hover, .ui-datepicker .ui-datepicker-next-hover { top: 1px; }
+
+.ui-datepicker .ui-datepicker-prev { left: 2px; }
+
+.ui-datepicker .ui-datepicker-next { right: 2px; }
+
+.ui-datepicker .ui-datepicker-prev-hover { left: 1px; }
+
+.ui-datepicker .ui-datepicker-next-hover { right: 1px; }
+
+.ui-datepicker .ui-datepicker-prev span, .ui-datepicker .ui-datepicker-next span {
+    display: block;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    position: absolute;
+    top: 50%;
+}
+
+.ui-datepicker .ui-datepicker-title {
+    line-height: 1.8em;
+    margin: 0 2.3em;
+    text-align: center;
+}
+
+.ui-datepicker .ui-datepicker-title select {
+    font-size: 1em;
+    margin: 1px 0;
+}
+
+.ui-datepicker select.ui-datepicker-month-year { width: 100%; }
+
+.ui-datepicker select.ui-datepicker-month,
+.ui-datepicker select.ui-datepicker-year { width: 49%; display: inline; margin-left: 1px;}
+
+.ui-datepicker table {
+    border-collapse: collapse;
+    font-size: .9em;
+    margin: 0 0 .4em;
+    width: 100%;
+}
+
+.ui-datepicker th {
+    border: 0;
+    font-weight: bold;
+    padding: .7em .3em;
+    text-align: center;
+}
+
+.ui-datepicker td {
+    border: 0;
+    padding: 1px;
+}
+
+.ui-datepicker td span, .ui-datepicker td a {
+    display: block;
+    padding: .2em;
+    text-align: right;
+    text-decoration: none;
+}
+
+.ui-datepicker .ui-datepicker-buttonpane {
+    background-image: none;
+    border-bottom: 0;
+    border-left: 0;
+    border-right: 0;
+    margin: .7em 0 0 0;
+    padding: 0 .2em;
+}
+
+.ui-datepicker .ui-datepicker-buttonpane button {
+    cursor: pointer;
+    float: right;
+    margin: .5em .2em .4em;
+    overflow: visible;
+    padding: .2em .6em .3em .6em;
+    width: auto;
+}
+
+.ui-datepicker .ui-datepicker-buttonpane button.ui-datepicker-current { float: left; }
+
+/* with multiple calendars */
+
+.ui-datepicker.ui-datepicker-multi { width: auto; }
+
+.ui-datepicker-multi .ui-datepicker-group { float: left; }
+
+.ui-datepicker-multi .ui-datepicker-group table {
+    margin: 0 auto .4em;
+    width: 95%;
+}
+
+.ui-datepicker-multi-2 .ui-datepicker-group { width: 50%; }
+
+.ui-datepicker-multi-3 .ui-datepicker-group { width: 33.3%; }
+
+.ui-datepicker-multi-4 .ui-datepicker-group { width: 25%; }
+
+.ui-datepicker-multi .ui-datepicker-group-last .ui-datepicker-header { border-left-width: 0; }
+
+.ui-datepicker-multi .ui-datepicker-group-middle .ui-datepicker-header { border-left-width: 0; }
+
+.ui-datepicker-multi .ui-datepicker-buttonpane { clear: left; }
+
+.ui-datepicker-row-break {
+    clear: both;
+    font-size: 0em;
+    width: 100%;
+}
+
+/* RTL support */
+
+.ui-datepicker-rtl { direction: rtl; }
+
+.ui-datepicker-rtl .ui-datepicker-prev {
+    left: auto;
+    right: 2px;
+}
+
+.ui-datepicker-rtl .ui-datepicker-next {
+    left: 2px;
+    right: auto;
+}
+
+.ui-datepicker-rtl .ui-datepicker-prev:hover {
+    left: auto;
+    right: 1px;
+}
+
+.ui-datepicker-rtl .ui-datepicker-next:hover {
+    left: 1px;
+    right: auto;
+}
+
+.ui-datepicker-rtl .ui-datepicker-buttonpane { clear: right; }
+
+.ui-datepicker-rtl .ui-datepicker-buttonpane button { float: left; }
+
+.ui-datepicker-rtl .ui-datepicker-buttonpane button.ui-datepicker-current { float: right; }
+
+.ui-datepicker-rtl .ui-datepicker-group { float: right; }
+
+.ui-datepicker-rtl .ui-datepicker-group-last .ui-datepicker-header {
+    border-left-width: 1px;
+    border-right-width: 0;
+}
+
+.ui-datepicker-rtl .ui-datepicker-group-middle .ui-datepicker-header {
+    border-left-width: 1px;
+    border-right-width: 0;
+}
+
+/* IE6 IFRAME FIX (taken from datepicker 1.5.3 */
+
+.ui-datepicker-cover {
+    filter: mask(); /*must have*/
+    height: 200px; /*must have*/
+    left: -4px; /*must have*/
+    position: absolute; /*must have*/
+    top: -4px; /*must have*/
+    width: 200px; /*must have*/
+    z-index: -1; /*must have*/
+}
+
+
+/* Stefano Paganini 04/08/2021 - FINE MODIFICA */
+
+
+/* francesco molinaro  28/03/2022 - INIZIO MODIFICA */
+/* POPUPS */
+#controlloCodPrelGen, #controlloCodPrelDupl, #controlloRichiesteAnaDupl, #controlloRichiesteAnaGen {
+	background-color: white;
+	color: #120737;
+	display: block;
+	position: absolute;
+/* 	top: 23%; */
+	left: 25%;
+	min-width: 50%;
+/* 	width: 50%; */
+	width: 80%;
+/* 	height: 100%; */
+	z-index: 100;
+	text-align: center;
+	overflow: hidden;
+}
+
+#controlloCodPrelGen th, #controlloCodPrelDupl th, #controlloRichiesteAnaDupl th, #controlloRichiesteAnaGen th {
+	font-size: 1.5em;
+	font-style: italic;
+}
+
+#rich1 {min-width: 5em;}
+
+#controlloCodPrelGen, #controlloCodPrelDupl, #controlloRichiesteAnaDupl, #controlloRichiesteAnaGen {
+	-webkit-box-shadow: 10px 10px 79px 15px rgba(0, 0, 0, 0.75);
+	-moz-box-shadow: 10px 10px 79px 15px rgba(0, 0, 0, 0.75);
+	box-shadow: 10px 10px 79px 15px rgba(0, 0, 0, 0.75);
+	padding: 0.5em;
+}
+
+#controlloCodPrelGen, #controlloCodPrelDupl, #controlloRichiesteAnaDupl, #controlloRichiesteAnaGen {
+	position: absolute;
+	top: 23%;
+	left: 10%;
+/* 	left: 25%; */
+	color: #1d84ce;
+	text-align: left;
+}
+
+#controlloCodPrelGen input[type="text"], #controlloCodPrelDupl input[type="text"], #controlloRichiesteAnaDupl input[type="text"], #controlloRichiesteAnaGen input[type="text"] {
+	text-align: center;
+	background-color: #1d84ce;
+	color: white;
+	height: 1.4em;
+	margin-bottom: 0.25em;
+	margin-top: 0.25em;
+	font-size: 1em;
+}
+/* francesco molinaro  28/03/2022 - FINE MODIFICA */
+
+
+#helRipetizione1, #helpCodifica1, #helpCodifica2, #helpModifica1, #helpCancPro1, #helpCancPro2 {padding-bottom: 0;}
+
+#idSelectUfficioCancellazione, #idSelectUfficioAnnullamento {width: 100%;}
+
+#confermaCancellazione, #confermaAnnullamento {display:none;}
+
+#confermaEliminazioneAna {display:none;}
+
+#ricercaAna {display:none;}
+
+#tdAreaMotivoCancellazioneProroga{
+	width:80%;
+	text-align: left;
+}
+
+
+.crossBrowser{
+	 width: 100px;
+	 height: 36px; 
+	 display: block;
+     margin-left: auto;
+     margin-right: auto;
+}
+
+#controlloCodPrelGen, #controlloCodPrelDupl, #controlloRichiesteAnaDupl, #controlloRichiesteAnaGen{
+	display: none;
+}

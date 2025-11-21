@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="DEBUG">
+    <Appenders>
+        <Console name="LogToConsole" target="SYSTEM_OUT">
+            <PatternLayout pattern="[%p] %d %c %M - %m%n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="com.it_present.dna" level="debug"/>
+        <Logger name="org.springframework.boot" level="error"/>
+        <Root level="error">
+            <AppenderRef ref="LogToConsole"/>
+        </Root>
+    </Loggers>
+</Configuration>

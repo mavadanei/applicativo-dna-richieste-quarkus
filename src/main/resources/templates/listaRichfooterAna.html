@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html>
+{#fragment listaRichfooterAna}
+    <!--  comandi dela lista richieste anagrafica -->
+    {#if list4PagingAna != null && list4PagingAna.size > 0}
+        <div id="paginatorAna">
+            Richieste
+            <span class="paginatorInput" id="richiestaInizialeAna"></span>
+            -
+            <span class="paginatorInput" id="richiestaFinaleAna">
+                {list4PagingAna.size}
+            </span>
+            di
+            <span class="paginatorInput" id="idTotaleRecordAna"></span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            pag.
+            <span class="paginatorInput" id="idCurrPageAna"></span>
+
+            <input type="button" id="precAna" name="precAna" value="PREC." onclick="giraPaginaAna(-1);"/>
+            <input type="button" id="succAna" name="succAna" value="SUCC." onclick="giraPaginaAna(1);"/>
+        </div>
+    {/if}
+
+    <div id="divFooterAna">
+        <div id="Legenda2">
+            <span class="quali">
+                <i class="fa fa-map fa-lg" aria-hidden="true"></i> Legenda 
+            </span>
+            <span class="richieste">
+                Stati Richieste: {richInoltrata.raw} {richEvasa.raw} {richNonEvasa.raw} {richBloccata.raw}&nbsp;
+            </span>
+            <span class="richieste">
+                Lettere Precedenti: {pdfLettere.raw}&nbsp;
+            </span>
+        </div>
+        <input type="button" id="elimina" name="elimina" title="{eliminaAlt}" value="{elimina}" onclick="preEliminaRichiestaAna(1);"/>
+        <input type="button" id="aggiornaRich" name="aggiorna" title="{aggiornaAlt}" value="{aggiorna}" onclick="levalarumenta()"/>
+    </div>
+
+    <div id="results">
+        <table id="tableResults">
+            <tr class="riepilogo">
+                {#if AFISana != ''}
+                    <td class="indexResults2">
+                        CODICE AFIS inserito nella ricerca:
+                        <span class="indexResults1">{AFISana}</span>
+                    </td>
+                {/if}
+                {#if CUIana != ''}
+                    <td class="indexResults2">
+                        CODICE CUI inserito nella ricerca:
+                        <span class="indexResults1">{CUIana}</span>
+                    </td>
+                {/if}
+            </tr>
+
+            {#if nomeAna != '' && cognomeAna != '' && datanascita != '' && dataprelievo != ''}
+                <tr>
+                    <td id="thindexResults4">Dati anagrafici inseriti nella ricerca:</td>
+                    <td id="thr1Ana">NOME:<br/><span class="indexResults1">{nomeAna}</span></td>
+                    <td id="thr2Ana">COGNOME:<br/><span class="indexResults1">{cognomeAna}</span></td>
+                    <td id="thr3Ana">DATA DI NASCITA:<br/><span class="indexResults1">{datanascita}</span></td>
+                    <td id="thr4Ana">DATA DEL PRELIEVO / PROROGA:<br/><span class="indexResults1">{dataprelievo}</span></td>
+                </tr>
+            {/if}
+        </table>
+    </div>
+
+    <div id="afterResults">
+        <table id="afterResultsTable">
+            <tr>
+                <th class="th2r0" colspan="7">Dati <u>selezionati</u> tra i risultati della ricerca:</th>
+            </tr>
+            <tr>
+                <td id="th2r1">Tipologia</td>
+                <td id="th2r2">Nome</td>
+                <td id="th2r3">Cognome</td>
+                <td id="th2r4">Codice AFIS</td>
+                <td id="th2r5">Data convalida</td>
+                <td id="th2r6">Ufficio del prelievo / Proroga</td>
+                <td id="th2r7">Motivo del prelievo / Proroga</td>
+            </tr>
+            <tr>
+                <td id="tipologiaPrelievo"></td>
+                <td id="tdNomeAna"></td>
+                <td id="tdCognomeAna"></td>
+                <td id="codBarra1"></td>
+                <td id="dataPrelievo"></td>
+                <td id="ufficioPrelievo"></td>
+                <td id="motivoPrelievo"></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Stefano Paganini - 23/07/2021 - INIZIO MODIFICA-->
+    <!-- richiesta ripetizione -->
+    <div id="richiestaRipetizioneAna">
+        <h1 class="titolo">{procIno} {RichRipetizione}</h1>
+        <hr/>
+        <h3>{selUff} {RichRipetizione}</h3>
+        <select id="idSelectUfficioRipetizioneAna" title="idSelectUfficioRipetizioneAna"></select>
+        <div class="command">
+            <input type="button" id="b60" name="b60"
+                title="{invia} {RichRipetizione}"
+                value="{invia} {RichRipetizione}"
+                onclick="goAna(7);"/>
+            <input type="button" id="b61" name="b61"
+                title="{annullaRichiesta}"
+                value="{annullaRichiesta}"
+                onclick="NascondiListaRichieste(12,'richiestaRipetizioneAna'),mostraDatiSelezionati(2);"/>
+        </div>
+    </div>
+    <!-- Stefano Paganini - 23/07/2021 - FINE MODIFICA-->
+
+    <!-- Annullamento prelievo ana -->
+    <div id="richiestaAnnullamentoAna">
+        <h1 class="titolo">{procIno} {RichAnn}</h1>
+
+        <div id="scatolaAnnullamentoAna">
+            <table>
+                <tr>
+                    <td width="60%">
+                        <h3>&#x21D3; Selezionare un ufficio per l'annullamento del codice prelievo</h3>
+                    </td>
+                    <td>
+                        Nella lista si trova sempre il minimo di un ufficio, se presenti più di uno, selezionare il corretto.
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <select name="Ufficio" title="idSelectUfficioAnnullamentoAna" id="idSelectUfficioAnnullamentoAna"
+                                onChange="setDescrizione('idSelectUfficioAnnullamentoAna')"></select>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="60%">
+                        <h3>&#x21D3; Selezionare dalla lista sottostante il motivo dell'annullamento desiderato</h3>
+                    </td>
+                    <td>
+                        Motivazione selezionata completa:
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="ModelloMotivoAnnullamentoAna" title="ModelloMotivoAnnullamentoAna"
+                                onChange="setReloadModelloMotivoAnnullamentoAna()"
+                                id="idModelloMotivoAnnullamentoAna"></select>
+                    </td>
+                    <td>
+                        <textarea id="idMotivoDiAnnullamentoAna" title="Motivo Annullamento" readonly
+                                name="motivoDiAnnullamentoAna" onkeyup="hndChar(this);" disabled></textarea>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="command">
+            <input type="button" id="b39" name="b39"
+                title="{invia} {RichAnn}"
+                value="{invia} {RichAnn}"
+                onclick="goAna(8);"/>
+            <input type="button" id="b30" name="b30"
+                title="{annullaRichiesta}"
+                value="{annullaRichiesta}"
+                onclick="NascondiListaRichieste(14,'richiestaAnnullamentoAna'),mostraDatiSelezionati(2);"/>
+        </div>
+    </div>
+
+    <!-- richiesta codifica -->
+    <div id="richiestaDecodificaAna">
+        <h1 class="titolo">{procIno} {RichCodifica}</h1>
+        <hr/>
+        <h3>{selUff} {RichCodifica}</h3>
+        <select id="idSelectUfficioConsultazioneAna" title="idSelectUfficioConsultazioneAna"></select>
+        <div class="command">
+            <input type="button" id="b20" name="b20"
+                title="{invia} {RichCodifica}"
+                value="{invia} {RichCodifica}"
+                onclick="goAna(4);"/>
+            <input type="button" id="b21" name="b21"
+                title="{annullaRichiesta}"
+                value="{annullaRichiesta}"
+                onclick="NascondiListaRichieste(6,'richiestaDecodificaAna'),mostraDatiSelezionati(2);"/>
+        </div>
+    </div>
+
+    <!-- Modifica motivo della convalida -->
+    <div id="idSelezionaMotivo">
+        <h1 class="titolo">{procIno} {RichModificaConvalida}</h1>
+        <hr/>
+        <h3>{selUff} {RichModificaConvalida}</h3>
+        <select id="idSelectUfficioConsultazioneAna2" title="idSelectUfficioConsultazioneAna2"></select>
+        <h3>Selezionare un motivo della convalida in sostituzione al precedente verbalizzato</h3>
+        <select id="idSelectMotivo" title="idSelectMotivo">
+            {#for motivo in motivi_prelievo}
+                <option value="{motivo}">{motivo}</option>
+            {/for}
+        </select>
+        <div class="command">
+            <input type="button" id="b49" name="b49"
+                title="{invia} {RichModificaConvalida}"
+                value="{invia} {RichModificaConvalida}"
+                onclick="goAna(5);"/>
+            <input type="button" id="b40" name="b40"
+                title="{annullaRichiesta}"
+                value="{annullaRichiesta}"
+                onclick="NascondiListaRichieste(8,'idSelezionaMotivo'),mostraDatiSelezionati(2);"/>
+        </div>
+    </div>
+
+    <!-- Cancellazione della proroga -->
+    <div id="CancProroga">
+        <h1 class="titolo">{procIno} {RichCancPro}</h1>
+        <hr/>
+        <table>
+            <tr>
+                <td width="60%">
+                    <h3>&#x21D3; {selUff} {RichCancPro}</h3>
+                </td>
+                <td width="40%">
+                    La selezione del corretto modello è OBBLIGATORIA per l'invio della richiesta, nel campo motivo si può leggere la motivazione associata al riferimento normativo.
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <select id="SelectUfficioConAnaCanc" title="SelectUfficioConAnaCanc"></select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <select id="idMotivoCancellazioneProroga" title="MotivoCancellazioneProroga"
+                            name="MotivoCancellazioneProrogaName"
+                            onChange="setReloadModelloCancellazioniProroga()">
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td width="20%">
+                    <h3>Motivo della cancellazione &#x21D2;</h3>
+                </td>
+                <td id="tdAreaMotivoCancellazioneProroga">
+                    <textarea id="idTextareaMotivoCancellazioneProroga" readonly
+                            name="TextareaMotivoCancellazioneProroga" title="TextareaMotivoCancellazioneProroga"
+                            disabled></textarea>
+                </td>
+            </tr>
+        </table>
+
+        <div class="command">
+            <input type="button" id="b11" name="b11"
+                title="{invia} {RichCancPro}"
+                value="{invia} {RichCancPro}"
+                onclick="goAna(6);"/>
+            <input type="button" id="b12" name="b12"
+                title="{annullaRichiesta}"
+                value="{annullaRichiesta}"
+                onclick="NascondiListaRichieste(10,'CancProroga'),mostraDatiSelezionati(2);"/>
+        </div>
+    </div>
+
+
+
+        <!-- Lista dei risultati della ricerca anagrafica -->
+    <div id="openUserList">
+        <h1 class="titolo">Risultati della ricerca Anagrafica</h1>
+        <div id="openUserList2">
+            <span class="codPre">
+                Selezionare il codice prelievo o la proroga dalla lista sottostante e l'operazione di richiesta
+            </span>
+            <span>
+                <input type="button" name="Ch"
+                    title="{annulla}"
+                    value="{annulla}"
+                    onclick="reloadMainPage();"/>
+            </span>
+        </div>
+
+        <table id="afterResearch">
+            <thead>
+            <tr>
+                <th id="tdar1" class="richiesta" title="Selezionare un risultato per abilitare i comandi">&#x21D3;</th>
+                <th id="tdar2" class="richiesta">Tipologia</th>
+                <th id="tdar3" class="richiesta">Nome</th>
+                <th id="tdar4" class="richiesta">Cognome</th>
+                <th id="tdar5" class="richiesta">Codice AFIS</th>
+                <th id="tdar6" class="richiesta">Data convalida</th>
+                <th id="tdar7" class="richiesta">Ufficio del prelievo/proroga</th>
+                <th id="tdar8" class="richiesta">Motivo della convalida</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {#if UserList != null && !UserList.isEmpty()}
+                {#for viewb, iterViewb in UserList}
+                <tr valign="middle">
+                    <td id="Selettore" title="Selezionare un risultato per abilitare i comandi">
+                        <input class="lista" type="radio" name="sel" title="sel"
+                            onclick="javascript:selRichRisp('{iterViewb.index}','{viewb.codPrel}');"/>
+                        <input type="hidden" id="id_nome_{iterViewb.index}" name="idnome" value="{viewb.nome}"/>
+                        <input type="hidden" id="id_cognome_{iterViewb.index}" name="idcognome" value="{viewb.cognome}"/>
+                        <input type="hidden" id="id_datanascita_{iterViewb.index}" name="iddatanascita" value="{viewb.dataNasc}"/>
+                        <input type="hidden" id="id_dataprelievo_{iterViewb.index}" name="iddataprelievo" value="{viewb.dataPrel}"/>
+                        <input type="hidden" id="id_ufficioprelievo_{iterViewb.index}" name="idufficioprelievo" value="{viewb.codUffprel}"/>
+                        <input type="hidden" id="id_CodPrel_{iterViewb.index}" name="idCodPrel" value="{viewb.codPrel}"/>
+                        <input type="hidden" id="id_CodBarra_{iterViewb.index}" name="idCodBarra" value="{viewb.codBarra}"/>
+                        <input type="hidden" id="id_dataSegnalamento_{iterViewb.index}" name="iddataSegnalamento" value="{viewb.dataPrel}"/>
+                        <input type="hidden" id="id_ufficioSegnalamento_{iterViewb.index}" name="idufficioSegnalamento" value="{viewb.codUffprel}"/>
+                        <input type="hidden" id="id_FlagTipoPrelievo_{iterViewb.index}" name="idFlagTipoPrelievo" value="{viewb.tipo}"/>
+                        <input type="hidden" id="id_motivoSegnalamento_{iterViewb.index}" name="idmotivoSegnalamento" value="{viewb.codMotivConv}"/>
+                        <input type="hidden" id="id_tipologia_{iterViewb.index}" name="idtipologia" value="{viewb.operazione}"/>
+                        <input type="hidden" id="id_DescrizioneUfficioPrelievo_{iterViewb.index}" name="idDescrizioneUfficioPrelievo" value="{viewb.descUffprel}"/>
+                        <input type="hidden" id="id_DescrizioneMotivoConvalida_{iterViewb.index}" name="idDescrizioneMotivoConvalida" value="{viewb.descMotivConv}"/>
+                    </td>
+
+                    <td id="Tipologia" class="colore{viewb.operazione}" >{viewb.operazione}</td>
+                    <td id="Nome" style="cursor: pointer;" onclick="view_PDF_Ana_('{viewb.codBarra}','{viewb.tipo}')">{viewb.nome}</td>
+                    <td id="Cognome">{viewb.cognome}</td>
+                    <td id="codBarra2">
+                        {#if viewb.tipo == 'A' || viewb.tipo == 'B'}
+                            Non presente
+                        {/if}
+                        {#if viewb.tipo == 'C'}
+                            {viewb.codBarra}
+                        {/if}
+                    </td>
+                    <td id="DataPrel_{iterViewb.index}">
+                        {viewb.dataPrel.substring(6,8)}/{viewb.dataPrel.substring(4,6)}/{viewb.dataPrel.substring(0,4)} {viewb.dataPrel.substring(8,10)}
+                    </td>
+                    <td id="DescrUffprel_{iterViewb.index}">{viewb.descUffprel}</td>
+                    <td id="DescMotivConv_{iterViewb.index}" colspan="3">{viewb.descMotivConv}</td>
+                </tr>
+                {/for}
+            {/if}
+            </tbody>
+        </table>
+
+        <div id="comandiRichiesteAnagrafica">
+            <p class="command">
+                {#if loggedUser.ripetizione != 0}
+                    <input type="button" id="richiestaAnnullamento" name="ConfermaRichAnnull" value="{RichAnnullamento}"
+                        onclick="NascondiListaRichieste(13,'richiestaAnnullamentoAna'),mostraDatiSelezionati(1);" title="{RichBlock}"/>
+                    <input type="button" id="richiestaRipetizione" name="ConfermaRichRipet" value="{RichRipetizione}"
+                        onclick="NascondiListaRichieste(11,'richiestaRipetizioneAna'),mostraDatiSelezionati(1);" title="{RichBlock}"/>
+                {/if}
+
+                {#if loggedUser.codifica != 0}
+                    <input type="button" id="richiestaCodifica" name="ConfermaRich" value="{RichCodifica}"
+                        onclick="NascondiListaRichieste(5,'richiestaDecodificaAna'),mostraDatiSelezionati(1);" title="{RichBlock}"/>
+                {/if}
+
+                {#if loggedUser.modifica != 0}
+                    <input type="button" id="richiestaModificaPrelievo" name="ConfermaModConv" value="{ModificaMotivoConvalida}"
+                        onclick="NascondiListaRichieste(7,'idSelezionaMotivo'),mostraDatiSelezionati(1);" title="{RichBlock}"/>
+                {/if}
+
+                {#if loggedUser.cancellazione != 0}
+                    <input type="button" id="richiestaCancellazioneProroga" name="CancProroga" value="{RichCancProroga}"
+                        onclick="NascondiListaRichieste(9,'CancProroga'),mostraDatiSelezionati(1);" title="{RichBlock}"/>
+                {/if}
+            </p>
+        </div>
+        <!-- chiusura operazione -->
+    </div>
+
+        <!--  fine main risultati -->
+
+        <!-- Stefano Paganini 04/08/2021 - INIZIO MODIFICA -->
+        <!-- Popup per inserimento dati provvedimento AG -->
+        <div id="openRipetizione">
+            <table>
+                <tr>
+                    <th colspan="2" class="evidente">Provvedimento di Autorit&agrave; Giudiziaria:</th>
+                </tr>
+                <tr>
+                    <td colspan="2">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td width="35%">Selezionare il motivo della ripetizione <br/>del prelievo DNA</td>
+                    <td width="65%">
+                        <select id="MotivoRipetizionePrelievo" title="MotivoRipetizionePrelievo"
+                                name="MotivoRipetizionePrelievoName"></select>
+                    </td>
+                </tr>
+                <tr id="trCodUfficioAG">
+                    <td width="35%">
+                        <label>Selezionare un ufficio dell'Autorit&agrave; Garante<br/>
+                            <font size="2" color="#000000">Inserire almeno 5 caratteri
+                                per iniziare la ricerca.<br/>Per parole pi&ugrave; corte aggiungere
+                                spazi alla fine.
+                            </font>
+                        </label>
+                    </td>
+                    <td width="65%"><input type="text" class="autocomplete" size="75" id="searchTerm" name="searchTerm"
+                                           title="searchTerm">
+                        <input type="hidden" id="CodUfficioAG" name="CodUfficioAG">
+                    </td>
+                </tr>
+                <tr id="numeroProvvedimentotr">
+                    <td width="35%">Numero provvedimento</td>
+                    <td width="65%">
+                        <input type="text" id="numeroProvvedimento"
+                               name="numeroProvvedimento" title="numeroProvvedimento" size="50" maxlength="50">
+                    </td>
+                </tr>
+                <tr id="dataProvvedimentotr">
+                    <td width="35%">Data provvedimento</td>
+                    <td width="65%">
+                        <input type="text" id="dataProvvedimento"
+                               name="dataProvvedimento" title="dataProvvedimento" size="10" maxlength="10">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td width="50%"><input type="button" id="b7Ana" name="b7Ana"
+                                           value="    Ok   " onclick="javascript:checkExistRichAnaDuplicati();"/>
+                    </td>
+                    <td width="50%"><input type="button" id="b8Ana4" name="b8Ana4"
+                                           value=" Chiudi " onclick="javascript:ripetizioneClose();"/></td>
+                </tr>
+            </table>
+        </div>
+        <!-- Stefano Paganini 04/08/2021 - FINE MODIFICA -->
+
+
+    <div id="controlloRichiesteAnaDupl">
+        <table>
+            <tr>
+                <td colspan="2">
+                    &nbsp;
+                </td>
+            </tr>
+            <tr>
+                <th colspan="2" class="evidente">ATTENZIONE! Per il prelievo/la proroga selezionato/a risulta ancora una richiesta aperta di questo tipo in attesa di lavorazione.</th>
+            </tr>
+            <tr>
+                <th colspan="2" class="evidente">Pertanto non è possibile procedere all'invio della richiesta.</th>
+            </tr>
+            <tr>
+                <td width="50%"><input type="button" id="b8Ana5" name="b8Ana5"
+                                       value=" Ok " onclick="chiudiFinestraModale('controlloRichiesteAnaDupl');"/></td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="controlloRichiesteAnaGen">
+        <table>
+            <tr>
+                <td colspan="2">
+                    &nbsp;
+                </td>
+            </tr>
+            <tr>
+                <th colspan="2" class="evidente">ATTENZIONE! Per il prelievo/la proroga selezionato/a risulta esserci una richiesta ancora in lavorazione.</th>
+            </tr>
+            <tr>
+                <th colspan="2" class="evidente">Procedere ugualmente all'invio della presente richiesta?</th>
+            </tr>
+            <tr>
+                <td width="50%"><input type="button" id="b8Ana6" name="b8Ana6"
+                                       value="    Sì   " onclick="okInviaRichiesta();"/>
+                <td width="50%"><input type="button" id="b8Ana7" name="b8Ana7"
+                                       value=" No " onclick="chiudiFinestraModale('controlloRichiesteAnaGen');"/></td>
+            </tr>
+        </table>
+    </div>
+
+{/fragment}
+</html>

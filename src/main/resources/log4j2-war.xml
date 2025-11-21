@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="DEBUG">
+    <Appenders>
+        <RollingFile
+                name="LogToFile"
+                fileName="${sys:catalina.home}/logs/DNA/dna.log"
+                filePattern="${sys:catalina.home}/logs/DNA/dna.log.%d{yyyy-MM-dd}">
+            <PatternLayout>
+                <Pattern>[%p] (%tid) %d %c %M - %m%n</Pattern>
+            </PatternLayout>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1"/>
+            </Policies>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <Logger name="com.it_present.dna" level="debug"/>
+        <Logger name="org.springframework.boot" level="error"/>
+        <Logger name="org.apache.axis2.deployment.ModuleDeployer" level="off"/>
+        <Root level="error">
+            <AppenderRef ref="LogToFile"/>
+        </Root>
+    </Loggers>
+</Configuration>

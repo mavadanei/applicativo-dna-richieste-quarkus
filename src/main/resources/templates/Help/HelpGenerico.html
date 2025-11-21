@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+{#fragment HelpGenerico index}
+
+<div id="HelpGenerico_{index}">
+
+    <h2>{contextName} | {appName}</h2>
+
+    <h3>Guida generica applicativo</h3>
+    <hr>
+    <p>
+        La funzione del {appName}, &egrave; quella di gestire alcuni degli aspetti relativi al dato codice prelievo, associato a un campione DNA.
+        Gli utenti vengono profilati all'ingresso e dipendentemente dalla tipologia di lavoro che devono svolgere, il portale mostra soltanto le funzioni che essi possono utilizzare.
+        Il funzionamento del portale &egrave; basato sul concetto della richiesta, qualsiasi tipo di operazione &egrave; una richiesta, che viene inviata all' {AppMon.raw} per essere autorizzata
+        o meno. Per ogni tipologia di richiesta, i dati non vengono modificati a sistema finch&egrave; l' {AppMon.raw} non la accetta.
+    </p>
+
+    <div id="tabs_generico_{index}">
+        <ul id="generico_{index}">
+            <li id="1{index}">
+                <a href="#tabs_generico-1_{index}">{Generico1}</a>
+            </li>
+            <li id="2{index}">
+                <a href="#tabs_generico-2_{index}">{Generico2}</a>
+            </li>
+            <li id="3{index}">
+                <a href="#tabs_generico-3_{index}">{Generico3}</a>
+            </li>
+            <li id="4{index}">
+                <a href="#tabs_generico-4_{index}">{Generico4}</a>
+            </li>
+            <li id="5{index}">
+                <a href="#tabs_generico-5_{index}">{Generico5}</a>
+            </li>
+            <li id="6{index}">
+                <a href="#tabs_generico-6_{index}">{Faq}</a>
+            </li>
+        </ul>
+
+        <div id="tabs_generico-1_{index}">
+            <p>Lo svolgimento di ogni tipo di richiesta si svolge in una sequenza di due o tre passaggi successivi, nei
+                quali l'operatore andr&agrave; a selezionare i dati necessari
+                al completamento delle operazioni. Ogni operazione di inserimento di una richiesta &egrave; annullabile
+                fino al completamento da parte dall'operatore.</p>
+            <p>Una finestra temporizzata nella durata appare quando si verifica una condizione di errore nella gestione
+                delle richieste (Es Campi non compilati, dati non presenti
+                a sistema, etc etc)</p>
+
+            <div>
+                <h4>
+                    <i class="fa fa-user-circle fa-2x" aria-hidden="true"></i>
+                    <i class="fa fa-arrow-right fa-2x" aria-hidden="true"></i>
+                    <i class="fa fa-envelope fa-2x giallo" aria-hidden="true"></i>
+                    <i class="fa fa-arrow-right fa-2x" aria-hidden="true"></i>
+                    <i class="fa fa-building-o fa-2x" aria-hidden="true"></i>
+                    <span>1) L'operatore invia una richiesta all' {AppMon.raw}, dopo averla completata in tutti i suoi passaggi.</span>
+                </h4>
+            </div>
+
+            <div>
+                <h4>
+                    <i class="fa fa-building fa-2x" aria-hidden="true"></i>
+                    <i class="fa fa-arrow-right fa-2x" aria-hidden="true"></i>
+                    <i class="fa fa-envelope-o fa-2x giallo" aria-hidden="true"></i>
+                    <i class="fa fa-arrow-right fa-2x" aria-hidden="true"></i>
+                    <i class="fa fa-user-circle-o fa-2x" aria-hidden="true"></i>
+                    <span>2) L' {AppMon.raw} riceve la richiesta e l'operatore preposto decide di accettarla o rifiutarla verificandone la coerenza dei dati.</span>
+                </h4>
+            </div>
+
+            <div>
+                <h4>
+                    <i class="fa fa-user-circle fa-2x" aria-hidden="true"></i>
+                    <i class="fa fa-arrow-left fa-2x" aria-hidden="true"></i>
+                    <i class="fa fa-envelope-open-o fa-2x verde" aria-hidden="true"></i>
+                    <i class="fa fa-arrow-left fa-2x" aria-hidden="true"></i>
+                    <i class="fa fa-building-o fa-2x" aria-hidden="true"></i>
+                    <span>3) L'operatore che ha inviato la richiesta riceve la risposta da parte dell' {AppMon.raw}, stampando l'eventuale documentazione e le lettere
+		  		di richiesta e risposta per utilizzarne i dati e archiviare il cartaceo.</span>
+                </h4>
+            </div>
+        </div>
+
+        <div id="tabs_generico-2_{index}">
+            <p>Il portale {contextName} permette sei operazioni differenti, tutte relative a un codice prelievo: </p>
+            <ol>
+                <li>A) Decodifica di un codice prelievo: utilizzando un codice prelievo si ottengono le informazioni
+                    anagrafiche (dati del cartellino e dei precedenti, se presenti
+                    a sistema) associate a quel codice.
+                </li>
+                <li>B) Codifica di un codice prelievo: utilizzando dei dati anagrafici si ottiene un codice prelievo
+                    associato alla persona fisica.
+                </li>
+                <li>C) Modifica del motivo della convalida di un codice prelievo: utilizzando una ricerca anagrafica o
+                    per codice AFIS o per codice CUI, &egrave; possibile modificare
+                    questa informazione.
+                </li>
+                <li>D) Modifica del motivo della proroga di un codice prelievo: partendo da una ricerca anagrafica o per
+                    codice AFIS o per codice CUI, &egrave; possibile modificare
+                    questa informazione.
+                </li>
+                <li>E) Cancellazione di un codice prelievo: essendo in possesso di un codice prelievo (avendolo prima
+                    decodificato) &egrave; possibile richiederne la cancellazione.
+                    L'operazione viene bloccata se al codice sono associate delle proroghe.
+                </li>
+                <li>F) Cancellazione di una proroga: partendo da un codice prelievo, o da una ricerca anagrafica,
+                    &egrave; possibile svolgere questa operazione.
+                </li>
+                <li>
+                    G) Annullamento/Ripetizione di un prelievo:
+                </li>
+            </ol>
+        </div>
+
+        <div id="tabs_generico-3_{index}">
+            <p>La guida fornisce, dipendentemente dalla profilazione assegnata, una spiegazione dettagliata di ogni tipo
+                di operazione effettuabile dagli operatori.</p>
+            <p>Gli argomenti della guida per ogni tipo delle operazioni riportate al punto {Generico3} sono consultabili liberamente finch&egrave; l'operatore non inizia
+			a svolgere una delle operazioni, ad esempio immettendo un codice prelievo o dati anagrafici nelle maschere di ricerca.</p>
+            <p>In questo caso, dipendentemente dal tipo di operazione e dal punto nel quale l'operatore si trova, la
+                guida fornisce informazioni contestuali sull'operazione che
+                si sta effettuando.</p>
+            <h4>Descrizione dei comandi</h4>
+            <ul>
+                <li>MOSTRA guida generica: il pulsante abilita o nasconde la visione di questa guida, utile se si
+                    necessita di informazioni aggiuntive durante le operazioni.
+                </li>
+                <li>Ricarica guida utente: durante l'utilizzo del portale, la guida diventa contestuale, mostrando
+                    soltanto le informazioni utente, passaggio per passaggio,
+                    necessarie al supporto. Se si desidera tornare allo stato di default della guida per leggere le
+                    altre informazioni, premere questo pulsante.
+                </li>
+                <li>Visualizza guida schermo intero: nei vari passaggi di utilizzo, talvolta le informazioni mostrate a
+                    video sono consistenti. Per poter permettere agli operatori
+                    di lavorare con maggiore comodit&agrave;, il pulsante nasconde la testata del sito, permettendo di
+                    lavorare a schermo pieno.
+                    Premendo nuovamente il pulsante si torna al default del portale.
+                </li>
+            </ul>
+        </div>
+
+        <div id="tabs_generico-4_{index}">
+            <p>Dipendentemente dai permessi utente, dopo un certo periodo di lavoro, la lista delle richieste, siano esse nella sezione {prelievo} o in quella
+			 {anagrafica} diventa numerosa. L'operatore pu&ograve; decidere di archiviare le richieste pi&ugrave; datate, selezionando la richiesta con il radiobutton per poi premere 
+			 il pulsante {elimina}.</p>
+            <p>La richiesta viene quindi nascosta all'utente, ma rimane presente nella base dati, archiviata. Esiste un automatismo che ogni
+			{tempoarchivia} archivia in automatico le richieste evase.</p>
+            <p>Qualora l'operatore avesse necessit&agrave;, per fini amministrativi, di recuperare i dati di una
+                richiesta, &egrave; possibile renderla nuovamente visibile, facendone richiesta
+                all'assistenza AFIS.</p>
+            <p>Il sistema impedisce, disabilitando il tasto {elimina}, l'archiviazione di richieste non evase.</p>
+        </div>
+
+        <div id="tabs_generico-5_{index}">
+            <p>Dopo aver effettuato una ricerca anagrafica, il sistema restituisce due tipi di risultati differenti:</p>
+            <ol>
+                <li>Codice prelievo</li>
+                <li>Proroga</li>
+            </ol>
+            <p>Le operazioni effettuabili su queste due tipologie, ammesso si possiedano i permessi utente per
+                svolgerle, sono differenti, ed illustrate nella tabella seguente:</p>
+            <p>Il sistema impedisce le operazioni non consentite, non abilitando i comandi nei casi opportuni.</p>
+            <table id="risultati_{index}">
+                <tr class="vuoto">
+                    <td class="vuoto"></td>
+                    <td id="operazioniHelpGenerico_{index}" class="titolo" colspan="4">
+                        <h3>Operazioni</h3>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="titolo">
+                        <h3>Tipi risultato</h3>
+                    </td>
+                    <td class="labels">Decodifica</td>
+                    <td class="labels">Codifica</td>
+                    <td class="labels">Modifica</td>
+                    <td class="labels">Cancellazione</td>
+                </tr>
+                <tr>
+                    <td class="labels">Codice Prelievo</td>
+                    <td>SI</td>
+                    <td>SI</td>
+                    <td>SI</td>
+                    <td>SI n.b.</td>
+                </tr>
+                <tr>
+                    <td class="labels">Proroga</td>
+                    <td>SI</td>
+                    <td>SI</td>
+                    <td>SI</td>
+                    <td>SI</td>
+                </tr>
+                <tr>
+                    <td colspan="10">n.b. la cancellazione &egrave; possibile SOLO se al Prelievo non sono associate
+                        proroghe
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="tabs_generico-6_{index}">
+            <ol>
+                <li>
+                    <i class="fa fa-question-circle fa-2x" aria-hidden="true"></i> Posso annullare una richiesta?
+                </li>
+                <li>
+                    <i class="fa fa-check-square fa-2x" aria-hidden="true"></i> Il processo di richiesta &egrave;
+                    annullabile fino all'invio <u>definitivo</u> della richiesta.
+                </li>
+                <li>
+                    <i class="fa fa-question-circle fa-2x" aria-hidden="true"></i> Posso cancellare una richiesta dalla
+                    lista che vedo sull'applicativo?
+                </li>
+                <li>
+                    <i class="fa fa-check-square fa-2x" aria-hidden="true"></i> La richiesta si pu&ograve; cancellare
+                    dalla lista delle richieste presente sull'applicativo
+                    <u>solo dopo che l'applicazione MONITOR l'ha approvata o respinta;</u>
+                </li>
+                <li>
+                    Solo l'operatore che ha inserito una richiesta pu&ograve; eliminarla dalla lista.
+                </li>
+                <li>
+                    <i class="fa fa-question-circle fa-2x" aria-hidden="true"></i> Come faccio a sapere se sono io ad
+                    aver creato una richiesta?
+                </li>
+                <li>
+                    <i class="fa fa-check-square fa-2x" aria-hidden="true"></i> Nel testo della lettera di richiesta (
+                    LETTERA RICHIESTA ) &egrave; presente il richiedente.
+                </li>
+            </ol>
+        </div>
+
+    </div><!-- fine tabs -->
+</div>
+
+{/fragment}
+</html>

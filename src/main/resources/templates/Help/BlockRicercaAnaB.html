@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+{#fragment BlockRicercaAnaB iBlockRicAnaB}
+
+<div id="tabs_ripetizione-2_{iBlockRicAnaB}">
+    <p>
+        {azione.raw} A seguito dei dati inseriti in precedenza, in questa schermata è necessario selezionare, cliccando il pulsante sulla prima colonna dei risultati, 
+        il prelievo (o proroga o consanguineo) che si desidera modificare (o cancellare nel caso della proroga). 
+        Il sistema mostra a supporto dell'operazione, nella schermata, i valori immessi nella ricerca effettuata precedentemente. 
+        A questi dati verranno aggiunti, nella schermata successiva, i dati selezionati nell'attuale.
+    </p>
+    <br>
+    <p>
+        L'elenco dei risultati fornisce le seguenti informazioni:
+        TIPOLOGIA (proroga o prelievo o consanguineo), NOME, COGNOME, CODICE AFIS, DATA CONVALIDA (proroga o prelievo o consanguineo), 
+        UFFICIO DEL PRELIEVO/PROROGA, MOTIVO DELLA CONVALIDA. I comandi effettuabili, che il sistema visualizza in base ai permessi assegnati all'operatore, 
+        si abilitano a seguito della selezione di una riga di risultati, permettendo di passare alla schermata successiva.
+    </p>
+    <br>
+    <hr>
+    <p>
+        L'operatore può utilizzare le seguenti funzionalità: (* vengono mostrate solo le funzionalità attivate sul profilo operatore).
+    </p>
+
+    {#if loggedUser != null && loggedUser.codifica == 1}
+        <ol>
+            <li>{InviaRichiestaCodifica}:</li>
+            <li><i>Si utilizza per inviare una richiesta di codifica dei dati, ovvero ottenere il codice prelievo del soggetto selezionato.</i></li>
+            <li class="avvisocodifica">NOTA BENE: L'operazione di codifica è effettuabile soltanto selezionando un risultato di tipo PRELIEVO. 
+                Se i dati in proprio possesso non comprendono l'informazione, utilizzare il codice CUI prelevandolo dalla lista cartellino/precedenti.
+            </li>
+        </ol>
+    {/if}
+
+    {#if loggedUser != null && loggedUser.modifica == 1}
+        <ol>
+            <li>{ModificaMotivoConvalida}:</li>
+            <li><i>Si utilizza per modificare il motivo della convalida del prelievo o della proroga.</i></li>
+        </ol>
+    {/if}
+
+    {#if loggedUser != null && loggedUser.cancellazione == 1}
+        <ol>
+            <li>{CancellazioneProroga}:</li>
+            <li><i>Si utilizza per cancellare una proroga a sistema, ed è attivabile soltanto se il dato selezionato è una proroga.</i></li>
+        </ol>
+    {/if}
+
+    {#if loggedUser != null && loggedUser.ripetizione == 1}
+        <ol>
+            <li>{InviaRichiestaRipetizione}:</li>
+            <li><i>Si utilizza per inviare una richiesta di ripetizione del prelievo.</i></li>
+        </ol>
+    {/if}
+
+    {#if loggedUser != null && (loggedUser.ripetizione == 1 || loggedUser.cancellazione == 1)}
+        <ol>
+            <li>{InviaRichiestaAnnullamento}:</li>
+            <li><i>Si utilizza per inviare una richiesta di annullamento del prelievo.</i></li>
+        </ol>
+    {/if}
+
+    <ol>
+        <li>{iconaHelp.raw} Premendo il pulsante ANNULLA si annulla tutto il processo di richiesta e si perdono i dati finora inseriti, l'operazione andrà inserita da capo, la richiesta non verrà creata né inviata.</li>
+        <li>{iconaHelp.raw} Riselezionando una delle tre modalità di ricerca, l'operatore troverà il dato immesso in precedenza se il tipo di ricerca è uguale.</li>
+    </ol>
+</div>
+
+{/fragment}
+
+</html> 	
